@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import Link from 'next/link';
+import TeamVideo from '../team-video';
 
 const areas = [
   { n: '01', name: 'Стратеги менежмент', desc: 'Стратеги төлөвлөлт, бизнес модель, зорилтын тогтолцоо.' },
@@ -15,7 +16,7 @@ const areas = [
 export default function TeamView() {
   return (
     <>
-      <section className="sec" style={{ padding: "clamp(40px, 9vh, 96px) 0 clamp(40px, 7vh, 72px)", borderBottom: "1px solid #d6dce6" }}>
+      <section className="sec" style={{ padding: "clamp(40px, 9vh, 96px) 0 clamp(32px, 5vh, 48px)" }}>
       <div className="wrap cols2" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "56px", alignItems: "end" }}>
       <div>
       <p style={{ margin: "0 0 16px", fontSize: "15px", fontWeight: "600", color: "#8a6730" }}>Баг</p>
@@ -24,6 +25,9 @@ export default function TeamView() {
       <p style={{ margin: "0", fontSize: "18px", color: "#586477", maxWidth: "50ch" }}>Хоёр үндсэн гишүүн төслийг удирдаж, зургаан чиглэлийн найман зөвлөхөөс ажлын шаардлагад нийцсэн баг бүрдүүлнэ.</p>
       </div>
       </section>
+
+      {/* Видео: Bloomberg TV Mongolia */}
+      <TeamVideo lang="mn" />
 
       <section className="sec" style={{ padding: "96px 0" }}>
       <div className="wrap">

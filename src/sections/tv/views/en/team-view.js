@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import Link from 'next/link';
+import TeamVideo from '../../team-video';
 
 const areas = [
   { n: '01', name: 'Strategic management', desc: 'Strategic planning, business models, objective frameworks.' },
@@ -15,7 +16,7 @@ const areas = [
 export default function EnTeamView() {
   return (
     <>
-      <section className="sec" style={{ padding: "clamp(40px, 9vh, 96px) 0 clamp(40px, 7vh, 72px)", borderBottom: "1px solid #d6dce6" }}>
+      <section className="sec" style={{ padding: "clamp(40px, 9vh, 96px) 0 clamp(32px, 5vh, 48px)" }}>
       <div className="wrap cols2" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "56px", alignItems: "end" }}>
       <div>
       <p style={{ margin: "0 0 16px", fontSize: "15px", fontWeight: "600", color: "#8a6730" }}>Team</p>
@@ -24,6 +25,9 @@ export default function EnTeamView() {
       <p style={{ margin: "0", fontSize: "18px", color: "#586477", maxWidth: "50ch" }}>Two core members lead each project and build a team from eight consultants across six areas of expertise, matched to the work.</p>
       </div>
       </section>
+
+      {/* Видео: Bloomberg TV Mongolia */}
+      <TeamVideo lang="en" />
 
       <section className="sec" style={{ padding: "96px 0" }}>
       <div className="wrap">
