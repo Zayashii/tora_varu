@@ -1,5 +1,8 @@
 import Link from 'next/link';
 
+import Partners from '../partners';
+import Projects from '../projects';
+
 // ----------------------------------------------------------------------
 
 export default function HomeView() {
@@ -30,15 +33,8 @@ export default function HomeView() {
       </div>
       </section>
 
-      {/* Clients */}
-      <section style={{ padding: "36px 0", borderBottom: "1px solid #d6dce6", background: "#ffffff" }}>
-      <div className="wrap stack-m" style={{ display: "flex", alignItems: "center", gap: "40px" }}>
-      <p style={{ margin: "0", flex: "none", fontSize: "14px", fontWeight: "600", color: "#586477" }}>Хамтран ажилласан</p>
-      <ul style={{ margin: "0", padding: "0", listStyle: "none", display: "flex", flexWrap: "wrap", gap: "12px 40px", fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "20px", color: "#3a4659" }}>
-      <li>Бичил Глобус</li><li>АПУ ХК</li><li>Талх Чихэр ХК</li><li>Жи Эс Пи ББСБ</li><li>Соно</li><li>Мерчант Коммерси</li>
-      </ul>
-      </div>
-      </section>
+      {/* Түнш байгууллагууд */}
+      <Partners lang="mn" />
 
       {/* Approach */}
       <section className="sec" style={{ padding: "112px 0" }}>
@@ -108,23 +104,8 @@ export default function HomeView() {
       </div>
       </section>
 
-      {/* Work */}
-      <section className="sec" style={{ padding: "112px 0", background: "#eceff4" }}>
-      <div className="wrap">
-      <div className="stack-m" style={{ display: "flex", justifyContent: "space-between", alignItems: "end", gap: "24px", marginBottom: "40px" }}>
-      <h2 style={{ margin: "0", fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "44px", lineHeight: "1.12" }}>Сонгосон төслүүд</h2>
-      <Link href="/work" style={{ fontWeight: "600", fontSize: "15.5px", textUnderlineOffset: "5px" }}>Бүх төслийг үзэх</Link>
-      </div>
-      <div className="cols3" style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "24px" }}>
-      <article style={{ background: "#ffffff", borderRadius: "6px", padding: "28px", display: "flex", flexDirection: "column", gap: "10px" }}><span style={{ fontSize: "13.5px", fontWeight: "600", color: "#8a6730" }}>Банк бус санхүү</span><h3 style={{ margin: "0", fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "22px" }}>Хурган зээл</h3><p style={{ margin: "0", fontSize: "15px", color: "#586477" }}>Жижиг зээлдүүлэгчдэд зориулсан зээлийн удирдлагын систем: олголт, эргэн төлөлт, барьцаа, тайлан.</p></article>
-      <article style={{ background: "#ffffff", borderRadius: "6px", padding: "28px", display: "flex", flexDirection: "column", gap: "10px" }}><span style={{ fontSize: "13.5px", fontWeight: "600", color: "#8a6730" }}>Үйлдвэрлэл, худалдаа</span><h3 style={{ margin: "0", fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "22px" }}>Ultimate ERP нэвтрүүлэлт</h3><p style={{ margin: "0", fontSize: "15px", color: "#586477" }}>АПУ ХК-ийн охин компаниуд болон Талх Чихэр ХК-д ERP системийг өөрчлөн хөгжүүлж нэвтрүүлсэн.</p></article>
-      <article style={{ background: "#ffffff", borderRadius: "6px", padding: "28px", display: "flex", flexDirection: "column", gap: "10px" }}><span style={{ fontSize: "13.5px", fontWeight: "600", color: "#8a6730" }}>Спорт</span><h3 style={{ margin: "0", fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "22px" }}>Сагсан бөмбөгийн анализ</h3><p style={{ margin: "0", fontSize: "15px", color: "#586477" }}>Тоглогч, бэлтгэл, тоглолтын мэдээллээс дасгалжуулагчид хэрэгтэй статистик гаргадаг систем.</p></article>
-      <article style={{ background: "#ffffff", borderRadius: "6px", padding: "28px", display: "flex", flexDirection: "column", gap: "10px" }}><span style={{ fontSize: "13.5px", fontWeight: "600", color: "#8a6730" }}>Систем хөгжүүлэлт</span><h3 style={{ margin: "0", fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "22px" }}>Vivid Mongolia</h3><p style={{ margin: "0", fontSize: "15px", color: "#586477" }}>vividmongolia.com системийг хөгжүүлж, ажиллуулж байна. [ТОВЧ ТАЙЛБАР]</p></article>
-      <article style={{ background: "#ffffff", borderRadius: "6px", padding: "28px", display: "flex", flexDirection: "column", gap: "10px" }}><span style={{ fontSize: "13.5px", fontWeight: "600", color: "#8a6730" }}>Систем хөгжүүлэлт</span><h3 style={{ margin: "0", fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "22px" }}>Carely Mongolia</h3><p style={{ margin: "0", fontSize: "15px", color: "#586477" }}>carelymongolia.com системийг хөгжүүлж, ажиллуулж байна. [ТОВЧ ТАЙЛБАР]</p></article>
-      <article style={{ background: "#ffffff", borderRadius: "6px", padding: "28px", display: "flex", flexDirection: "column", gap: "10px" }}><span style={{ fontSize: "13.5px", fontWeight: "600", color: "#8a6730" }}>Дотоод бүтээгдэхүүн</span><h3 style={{ margin: "0", fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "22px" }}>Ажил удирдлагын систем</h3><p style={{ margin: "0", fontSize: "15px", color: "#586477" }}>Даалгавар, хариуцагч, хугацааг хянах ажил удирдлагын систем.</p></article>
-      </div>
-      </div>
-      </section>
+      {/* Хөгжүүлж буй төслүүд */}
+      <Projects lang="mn" />
 
       {/* Pricing teaser */}
       <section className="sec" style={{ padding: "112px 0" }}>
