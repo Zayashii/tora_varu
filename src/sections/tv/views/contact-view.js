@@ -19,7 +19,7 @@ const SERVICES = [
   'Тодорхойгүй, зөвлөгөө авах',
 ];
 
-const kindBase = { minHeight: '44px', padding: '0 18px', borderRadius: '6px', font: 'inherit', fontSize: '15px', cursor: 'pointer' };
+const kindBase = { minHeight: '44px', padding: '0 18px', borderRadius: '6px', fontFamily: 'inherit', fontSize: '15px', fontWeight: '400', cursor: 'pointer' };
 const kindOn = { ...kindBase, border: '1px solid #173b6c', background: '#173b6c', color: '#ffffff', fontWeight: '600' };
 const kindOff = { ...kindBase, border: '1px solid #d6dce6', background: '#ffffff', color: '#0d1b2a' };
 const labelStyle = { display: 'grid', gap: '6px', fontSize: '14px', fontWeight: '600' };

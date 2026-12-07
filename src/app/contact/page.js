@@ -7,11 +7,15 @@ export const metadata = {
   title: 'Холбоо барих — Тора Вару',
   description:
     'Танилцах уулзалт товлох. Утас 9995 4236, 8003 7040.',
+  alternates: {
+    canonical: '/contact',
+    languages: { mn: '/contact', en: '/en/contact' },
+  },
 };
 
 export default function ContactPage() {
   return (
-    <SiteShell>
+    <SiteShell lang="mn">
       <ContactView />
     </SiteShell>
   );

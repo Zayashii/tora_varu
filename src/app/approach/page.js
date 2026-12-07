@@ -7,11 +7,15 @@ export const metadata = {
   title: 'Арга зүй — Тора Вару',
   description:
     'Стратеги, бизнес модель, бизнес процесс, цахимжуулалт: стратегиас систем хүртэлх дөрвөн шат.',
+  alternates: {
+    canonical: '/approach',
+    languages: { mn: '/approach', en: '/en/approach' },
+  },
 };
 
 export default function ApproachPage() {
   return (
-    <SiteShell>
+    <SiteShell lang="mn">
       <ApproachView />
     </SiteShell>
   );

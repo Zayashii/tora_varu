@@ -7,11 +7,15 @@ export const metadata = {
   title: 'Тора Вару — стратегиас систем хүртэл',
   description:
     'Бизнесийн стратеги, менежмент, дижитал шилжилтийн зөвлөх баг. Стратегийг бизнес модель, процесс болгон задалж, цахимжуулж автоматжуулах хүртэл хамт хэрэгжүүлнэ.',
+  alternates: {
+    canonical: '/',
+    languages: { mn: '/', en: '/en' },
+  },
 };
 
 export default function HomePage() {
   return (
-    <SiteShell>
+    <SiteShell lang="mn">
       <HomeView />
     </SiteShell>
   );
