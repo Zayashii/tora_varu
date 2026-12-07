@@ -1,15 +1,100 @@
 import { NextResponse } from 'next/server';
 
-// Нүүр хуудасны "Уулзалт товлох" маягтын хүсэлтийг хүлээн авна.
+// /contact хуудасны "Уулзалт товлох" маягтын хүсэлтийг хүлээн авна.
 //
-// MEETING_WEBHOOK_URL орчны хувьсагчид заасан хаяг руу JSON-оор дамжуулна
-// (жишээ нь өөрсдийн backend, Make/Zapier, Google Apps Script, Slack webhook).
-// Тохируулаагүй бол 503 буцааж, маягт хэрэглэгчид и-мэйлээр илгээх
-// сонголт харуулна — хүсэлт чимээгүй алга болохгүй.
+// 1) Имэйл: MEETING_EMAIL_TO жагсаалтын хаяг руу Resend (https://resend.com)
+//    үйлчилгээгээр илгээнэ. RESEND_API_KEY, MEETING_EMAIL_FROM шаардлагатай.
+// 2) Webhook (заавал биш): MEETING_WEBHOOK_URL тохируулсан бол JSON-оор давхар
+//    дамжуулна (Make/Zapier, Google Sheets гэх мэт).
+//
+// Аль нь ч тохируулагдаагүй эсвэл бүгд амжилтгүй бол алдаа буцааж, маягт
+// хэрэглэгчид имэйл, утсаар холбогдох сонголт харуулна — хүсэлт чимээгүй
+// алга болохгүй.
 
 export const dynamic = 'force-dynamic';
 
+const DEFAULT_TO = ['munkhzaya@toravaru.mn', 'baldandorj.v@gmail.com'];
+
 const clean = (v, max = 500) => String(v ?? '').trim().slice(0, max);
+
+const escapeHtml = (s) =>
+  s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+function recipients() {
+  const list = (process.env.MEETING_EMAIL_TO || '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+  return list.length ? list : DEFAULT_TO;
+}
+
+function buildEmail(data) {
+  const who = data.kind === 'person' ? 'Хувь хүн' : 'Байгууллага';
+  const rows = [
+    ['Төрөл', who],
+    [data.kind === 'person' ? 'Овог, нэр' : 'Байгууллагын нэр', data.name],
+    ['Регистрийн дугаар', data.regno || '—'],
+    ['Утас', data.phone],
+    ['Имэйл', data.email],
+    ['Сонирхож буй үйлчилгээ', data.service || '—'],
+    ['Асуудал, зорилго', data.message || '—'],
+    ['Илгээсэн', new Date(data.submittedAt).toLocaleString('mn-MN', { timeZone: 'Asia/Ulaanbaatar' })],
+  ];
+
+  const text = rows.map(([k, v]) => `${k}: ${v}`).join('\n');
+  const html = `<div style="font-family:Arial,sans-serif;font-size:15px;color:#0d1b2a">
+<h2 style="margin:0 0 16px;font-size:20px">Шинэ уулзалтын хүсэлт</h2>
+<table style="border-collapse:collapse">${rows
+    .map(
+      ([k, v]) =>
+        `<tr><td style="padding:6px 16px 6px 0;color:#586477;vertical-align:top;white-space:nowrap">${escapeHtml(k)}</td><td style="padding:6px 0;white-space:pre-wrap">${escapeHtml(String(v))}</td></tr>`
+    )
+    .join('')}</table>
+<p style="margin:20px 0 0;color:#586477;font-size:13px">toravaru.mn сайтын "Уулзалт товлох" маягтаас ирсэн. Энэ имэйлд хариулахад хүсэлт гаргагч руу очно.</p>
+</div>`;
+
+  return {
+    subject: `Уулзалтын хүсэлт: ${data.name}${data.service ? ` · ${data.service}` : ''}`,
+    text,
+    html,
+  };
+}
+
+async function sendEmail(data) {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) return 'skipped';
+
+  const { subject, text, html } = buildEmail(data);
+  const res = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      from: process.env.MEETING_EMAIL_FROM || 'Тора Вару сайт <noreply@toravaru.mn>',
+      to: recipients(),
+      reply_to: data.email,
+      subject,
+      text,
+      html,
+    }),
+    cache: 'no-store',
+  });
+  if (!res.ok) throw new Error(`resend ${res.status}: ${await res.text()}`);
+  return 'sent';
+}
+
+async function sendWebhook(data) {
+  const target = process.env.MEETING_WEBHOOK_URL;
+  if (!target) return 'skipped';
+
+  const res = await fetch(target, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data),
+    cache: 'no-store',
+  });
+  if (!res.ok) throw new Error(`webhook ${res.status}`);
+  return 'sent';
+}
 
 export async function POST(request) {
   let payload;
@@ -25,33 +110,29 @@ export async function POST(request) {
     name: clean(payload.name, 120),
     phone: clean(payload.phone, 30),
     email: clean(payload.email, 120),
+    service: clean(payload.service, 120),
     message: clean(payload.message, 2000),
     lang: payload.lang === 'en' ? 'en' : 'mn',
     submittedAt: new Date().toISOString(),
     source: 'toravaru.mn',
   };
 
-  if (!data.name || !data.regno || !data.phone || !/^\S+@\S+\.\S+$/.test(data.email)) {
+  // Хувь хүнд регистрийн дугаар заавал биш
+  const regnoMissing = data.kind === 'company' && !data.regno;
+  if (!data.name || regnoMissing || !data.phone || !/^\S+@\S+\.\S+$/.test(data.email)) {
     return NextResponse.json({ ok: false, error: 'missing_fields' }, { status: 422 });
   }
 
-  const target = process.env.MEETING_WEBHOOK_URL;
-  if (!target) {
-    return NextResponse.json({ ok: false, error: 'not_configured' }, { status: 503 });
-  }
+  const results = await Promise.allSettled([sendEmail(data), sendWebhook(data)]);
+  results.forEach((r) => {
+    if (r.status === 'rejected') console.error('[meeting] delivery failed:', r.reason);
+  });
 
-  try {
-    const res = await fetch(target, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data),
-      cache: 'no-store',
-    });
-    if (!res.ok) throw new Error(`upstream ${res.status}`);
-  } catch (err) {
-    console.error('[meeting] forward failed:', err);
-    return NextResponse.json({ ok: false, error: 'upstream_failed' }, { status: 502 });
-  }
+  const delivered = results.some((r) => r.status === 'fulfilled' && r.value === 'sent');
+  if (delivered) return NextResponse.json({ ok: true });
 
-  return NextResponse.json({ ok: true });
+  const configured = results.some((r) => r.status === 'rejected' || r.value === 'sent');
+  return configured
+    ? NextResponse.json({ ok: false, error: 'upstream_failed' }, { status: 502 })
+    : NextResponse.json({ ok: false, error: 'not_configured' }, { status: 503 });
 }

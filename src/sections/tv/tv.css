@@ -1,0 +1,194 @@
+/* Тора Вару — шинэ сайтын нийтлэг загвар. Бүх дүрэм .tv дотор хязгаарлагдсан
+   тул хуучин dashboard/MUI хуудсуудад нөлөөлөхгүй. */
+
+.tv {
+  --tv-sans: Onest, system-ui, sans-serif;
+  --tv-serif: 'Source Serif 4', Georgia, serif;
+  font-family: var(--tv-sans);
+  color: #0d1b2a;
+  background: #f7f8fa;
+  font-size: 16px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+.tv *,
+.tv *::before,
+.tv *::after {
+  box-sizing: border-box;
+}
+
+/* Tailwind preflight жагсаалтын тэмдэглэгээг арилгадаг тул буцааж өгнө */
+.tv ul:not([style*='list-style']) {
+  list-style: disc;
+}
+.tv ol:not([style*='list-style']) {
+  list-style: decimal;
+}
+
+.tv a {
+  color: #173b6c;
+}
+.tv a:hover {
+  color: #0d1b2a;
+}
+.tv a:focus-visible,
+.tv button:focus-visible,
+.tv input:focus-visible,
+.tv select:focus-visible,
+.tv textarea:focus-visible,
+.tv summary:focus-visible {
+  outline: 2px solid #a9803f;
+  outline-offset: 2px;
+}
+
+.tv-skip {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 100;
+  padding: 8px 14px;
+  border-radius: 6px;
+  background: #0d1b2a;
+  color: #ffffff !important;
+}
+.tv-skip:focus {
+  left: 8px;
+}
+
+.tv .wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+
+/* Толгой */
+.tv .hnav a:hover {
+  color: #173b6c !important;
+}
+.tv .hmenu {
+  display: none !important;
+}
+
+/* Хөл */
+.tv .fl a {
+  color: #e9edf3;
+  text-decoration: none;
+}
+.tv .fl a:hover {
+  color: #d2ad6a;
+}
+
+/* Оношилгооны хүснэгт */
+.tv .tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.tv .tbl th {
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  color: #586477;
+  padding: 12px 16px;
+  border-bottom: 1px solid #d6dce6;
+  background: #f7f8fa;
+}
+.tv .tbl td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #eceff4;
+  vertical-align: top;
+}
+
+/* Үнийн тооцоолуур */
+.tv .calc-row {
+  display: grid;
+  grid-template-columns: 1fr 120px 160px;
+  gap: 16px;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid #eceff4;
+  font-size: 15px;
+}
+
+.tv details summary {
+  list-style: revert;
+}
+
+@media (max-width: 1100px) {
+  .tv .hnav {
+    display: none !important;
+  }
+  .tv .hmenu {
+    display: inline-flex !important;
+  }
+}
+
+@media (min-width: 1101px) {
+  .tv .hmobile {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .tv .wrap {
+    padding: 0 20px;
+  }
+  .tv .cols2,
+  .tv .cols3,
+  .tv .cols4,
+  .tv .cols5,
+  .tv .stage,
+  .tv .svc,
+  .tv .tl,
+  .tv .f2 {
+    grid-template-columns: 1fr !important;
+  }
+  .tv .stack-m {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+  .tv .h1 {
+    font-size: 44px !important;
+  }
+  .tv .sec {
+    padding-top: 64px !important;
+    padding-bottom: 64px !important;
+  }
+  .tv .cascade li {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  .tv .tblwrap {
+    overflow-x: auto !important;
+  }
+  .tv .calc-row {
+    grid-template-columns: 1fr 80px 120px;
+  }
+  .tv .fcols {
+    grid-template-columns: 1fr 1fr !important;
+  }
+  /* Нүүрний 4 шат нэг баганад орход зүүн хүрээ, догол хэрэггүй */
+  .tv ol.cols4 > li {
+    border-left: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  /* Оношилгооны явцын 5 нүд нэг баганад орохоор баруун хүрээ илүүдэнэ */
+  .tv ol.cols5 > li {
+    border-right: 0 !important;
+    border-bottom: 1px solid #d6dce6;
+  }
+}
+
+@media (max-width: 520px) {
+  .tv .fcols {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .tv .hcta {
+    display: none !important;
+  }
+}

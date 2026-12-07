@@ -1,14 +1,18 @@
-import { LandingView } from 'src/sections/landing';
+import SiteShell from 'src/sections/tv/site-shell';
+import HomeView from 'src/sections/tv/views/home-view';
 
 // ----------------------------------------------------------------------
 
 export const metadata = {
-  title: 'Тора Вару — бизнес процесс, систем нэвтрүүлэлт',
+  title: 'Тора Вару — стратегиас систем хүртэл',
   description:
-    'Бизнес процессын зураглал, программын шаардлага, ERP болон финтек систем нэвтрүүлэлт. ' +
-    'Хурган зээл, сагсан бөмбөгийн багийн удирдлагын систем, task management систем.',
+    'Бизнесийн стратеги, менежмент, дижитал шилжилтийн зөвлөх баг. Стратегийг бизнес модель, процесс болгон задалж, цахимжуулж автоматжуулах хүртэл хамт хэрэгжүүлнэ.',
 };
 
 export default function HomePage() {
-  return <LandingView />;
+  return (
+    <SiteShell>
+      <HomeView />
+    </SiteShell>
+  );
 }

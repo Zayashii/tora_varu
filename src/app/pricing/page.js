@@ -1,12 +1,18 @@
-// components
-import PricingView from 'src/sections/pricing/view';
+import SiteShell from 'src/sections/tv/site-shell';
+import PricingView from 'src/sections/tv/views/pricing-view';
 
 // ----------------------------------------------------------------------
 
 export const metadata = {
-  title: 'Pricing',
+  title: 'Үнэ — Тора Вару',
+  description:
+    'Хүн цагаар, хоёр түвшинтэй ил тод үнэ: 80,000₮ ба 155,000₮.',
 };
 
 export default function PricingPage() {
-  return <PricingView />;
+  return (
+    <SiteShell>
+      <PricingView />
+    </SiteShell>
+  );
 }

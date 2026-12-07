@@ -1,13 +1,11 @@
-'use client';
-
 import PropTypes from 'prop-types';
-// components
-import SimpleLayout from 'src/layouts/simple';
 
 // ----------------------------------------------------------------------
+// Үнийн хуудас шинэ сайтын SiteShell-ийг өөрөө ашигладаг тул
+// хуучин SimpleLayout-ыг энд хэрэглэхгүй.
 
 export default function Layout({ children }) {
-  return <SimpleLayout>{children}</SimpleLayout>;
+  return children;
 }
 
 Layout.propTypes = {
