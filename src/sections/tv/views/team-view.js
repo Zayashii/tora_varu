@@ -15,11 +15,11 @@ const areas = [
 export default function TeamView() {
   return (
     <>
-      <section className="sec" style={{ padding: "96px 0 72px", borderBottom: "1px solid #d6dce6" }}>
+      <section className="sec" style={{ padding: "clamp(40px, 9vh, 96px) 0 clamp(40px, 7vh, 72px)", borderBottom: "1px solid #d6dce6" }}>
       <div className="wrap cols2" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "56px", alignItems: "end" }}>
       <div>
       <p style={{ margin: "0 0 16px", fontSize: "15px", fontWeight: "600", color: "#8a6730" }}>Баг</p>
-      <h1 className="h1" style={{ margin: "0", fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "60px", lineHeight: "1.05", letterSpacing: "-0.02em" }}>Ажил бүрд тохирох мэргэжилтэн</h1>
+      <h1 className="h1" style={{ margin: "0", fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "clamp(36px, min(4.4vw, 8vh), 60px)", lineHeight: "1.05", letterSpacing: "-0.02em" }}>Ажил бүрд тохирох мэргэжилтэн</h1>
       </div>
       <p style={{ margin: "0", fontSize: "18px", color: "#586477", maxWidth: "50ch" }}>Хоёр үндсэн гишүүн төслийг удирдаж, зургаан чиглэлийн найман зөвлөхөөс ажлын шаардлагад нийцсэн баг бүрдүүлнэ.</p>
       </div>

@@ -30,11 +30,11 @@ export default function WorkView() {
 
   return (
     <>
-      <section className="sec" style={{ padding: "96px 0 56px" }}>
+      <section className="sec" style={{ padding: "clamp(40px, 9vh, 96px) 0 clamp(32px, 5vh, 56px)" }}>
       <div className="wrap cols2" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "56px", alignItems: "end" }}>
       <div>
       <p style={{ margin: "0 0 16px", fontSize: "15px", fontWeight: "600", color: "#8a6730" }}>Төслүүд</p>
-      <h1 className="h1" style={{ margin: "0", fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "60px", lineHeight: "1.05", letterSpacing: "-0.02em" }}>Хийж гүйцэтгэсэн ажил</h1>
+      <h1 className="h1" style={{ margin: "0", fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "clamp(36px, min(4.4vw, 8vh), 60px)", lineHeight: "1.05", letterSpacing: "-0.02em" }}>Хийж гүйцэтгэсэн ажил</h1>
       </div>
       <p style={{ margin: "0", fontSize: "18px", color: "#586477", maxWidth: "50ch" }}>Санхүү, үйлдвэрлэл, худалдаа, спортын салбарт стратеги, процесс, системийн төслүүд хэрэгжүүлсэн.</p>
       </div>

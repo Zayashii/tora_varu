@@ -74,7 +74,7 @@ export default function ContactView() {
       <div className="wrap cols2" style={{ display: "grid", gridTemplateColumns: "minmax(0, 0.9fr) minmax(0, 1.3fr)", gap: "64px", alignItems: "start" }}>
       <div>
       <p style={{ margin: "0 0 16px", fontSize: "15px", fontWeight: "600", color: "#8a6730" }}>Холбоо барих</p>
-      <h1 className="h1" style={{ margin: "0 0 20px", fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "56px", lineHeight: "1.05", letterSpacing: "-0.02em" }}>Танилцах уулзалт товлох</h1>
+      <h1 className="h1" style={{ margin: "0 0 20px", fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "clamp(36px, min(4.4vw, 8vh), 56px)", lineHeight: "1.05", letterSpacing: "-0.02em" }}>Танилцах уулзалт товлох</h1>
       <p style={{ margin: "0 0 40px", fontSize: "18px", color: "#586477" }}>Асуудал, зорилгоо товч бичээрэй. Бид ажлын нэг өдөрт багтаан холбогдож, уулзалтын цаг тохирно.</p>
       <dl style={{ margin: "0", display: "grid", gap: "20px", fontSize: "15.5px" }}>
       <div><dt style={{ fontSize: "13px", color: "#586477" }}>Имэйл</dt><dd style={{ margin: "2px 0 0" }}><a href="mailto:munkhzaya@toravaru.mn">munkhzaya@toravaru.mn</a></dd></div>

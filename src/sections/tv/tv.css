@@ -149,7 +149,7 @@
     align-items: flex-start !important;
   }
   .tv .h1 {
-    font-size: 44px !important;
+    font-size: clamp(34px, 10vw, 44px) !important;
   }
   .tv .sec {
     padding-top: 64px !important;
@@ -178,6 +178,18 @@
   .tv ol.cols5 > li {
     border-right: 0 !important;
     border-bottom: 1px solid #d6dce6;
+  }
+}
+
+/* Намхан зөөврийн компьютерийн дэлгэц: нүүрний 4 шатыг нягтруулна */
+@media (min-width: 901px) and (max-height: 760px) {
+  .tv .cascade {
+    gap: 10px !important;
+  }
+  .tv .cascade li {
+    min-height: 64px !important;
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
   }
 }
 

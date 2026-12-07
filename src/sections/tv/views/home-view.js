@@ -6,10 +6,10 @@ export default function HomeView() {
   return (
     <>
       {/* Hero */}
-      <section className="sec" style={{ padding: "104px 0 112px", borderBottom: "1px solid #d6dce6" }}>
+      <section className="sec" style={{ padding: "clamp(40px, 9vh, 104px) 0 clamp(48px, 10vh, 112px)", borderBottom: "1px solid #d6dce6" }}>
       <div className="wrap cols2" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "72px", alignItems: "center" }}>
       <div>
-      <h1 className="h1" style={{ margin: "0", fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "80px", lineHeight: "1.02", letterSpacing: "-0.025em", maxWidth: "11ch" }}>Стратегиас систем хүртэл</h1>
+      <h1 className="h1" style={{ margin: "0", fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "clamp(44px, min(5.6vw, 10vh), 80px)", lineHeight: "1.02", letterSpacing: "-0.025em", maxWidth: "11ch" }}>Стратегиас систем хүртэл</h1>
       <p style={{ margin: "24px 0 0", fontSize: "19px", color: "#586477", maxWidth: "50ch" }}>Бизнесийн стратеги, менежмент, дижитал шилжилтийн зөвлөх баг. Стратегийг бизнес модель, процесс болгон задалж, тэдгээрийг цахимжуулж автоматжуулах хүртэл нь хамт хэрэгжүүлнэ.</p>
       <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", marginTop: "32px" }}>
       <Link href="/contact" style={{ display: "inline-flex", alignItems: "center", minHeight: "48px", padding: "0 24px", borderRadius: "6px", background: "#173b6c", color: "#ffffff", fontWeight: "600", fontSize: "15px", textDecoration: "none" }}>Уулзалт товлох</Link>

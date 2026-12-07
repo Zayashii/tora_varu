@@ -5,11 +5,11 @@ import Link from 'next/link';
 export default function DiagnosticView() {
   return (
     <>
-      <section className="sec" style={{ padding: "104px 0 96px", background: "#0d1b2a", color: "#e9edf3" }}>
+      <section className="sec" style={{ padding: "clamp(40px, 9vh, 104px) 0 clamp(48px, 10vh, 96px)", background: "#0d1b2a", color: "#e9edf3" }}>
       <div className="wrap cols2" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.2fr) minmax(0, 1fr)", gap: "64px", alignItems: "center" }}>
       <div>
       <p style={{ margin: "0 0 16px", fontSize: "15px", fontWeight: "600", color: "#d2ad6a" }}>Системийн оношилгоо · эхлэх үйлчилгээ</p>
-      <h1 className="h1" style={{ margin: "0 0 24px", fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "60px", lineHeight: "1.05", letterSpacing: "-0.02em", color: "#ffffff" }}>Танай системүүд танд хэр тохирч байна вэ?</h1>
+      <h1 className="h1" style={{ margin: "0 0 24px", fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "clamp(36px, min(4.4vw, 8vh), 60px)", lineHeight: "1.05", letterSpacing: "-0.02em", color: "#ffffff" }}>Танай системүүд танд хэр тохирч байна вэ?</h1>
       <p style={{ margin: "0 0 32px", fontSize: "18px", color: "rgba(233,237,243,0.76)", maxWidth: "52ch" }}>Олон систем ашигладаг ч бизнестээ тохирч байгаа эсэхийг мэдэхгүй байна уу? Бид одоо байгаа системүүдийг тань бие даан үнэлж, юуг хадгалах, сайжруулах, солихыг тодорхой зөвлөмжөөр гаргана.</p>
       <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
       <Link href="/contact" style={{ display: "inline-flex", alignItems: "center", minHeight: "48px", padding: "0 24px", borderRadius: "6px", background: "#d2ad6a", color: "#0d1b2a", fontWeight: "600", fontSize: "15px", textDecoration: "none" }}>Оношилгоо захиалах</Link>
