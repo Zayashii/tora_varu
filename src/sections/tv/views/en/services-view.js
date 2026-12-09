@@ -5,7 +5,7 @@ const groupA = [
   { name: 'Business strategy', desc: 'We assess the current situation and develop goals, priorities and an implementation roadmap.', out: 'Strategic plan, roadmap', who: 'Strategic management, data analysis' },
   { name: 'Business model', desc: 'We define the value proposition, customer segments, and revenue and cost structure.', out: 'Business model canvas, financial model', who: 'Strategy, product and marketing' },
   { name: 'Business processes', desc: 'We map processes, remove overlaps and gaps, and make roles and responsibilities clear.', out: 'Process maps, procedures, RACI', who: 'Systems analyst, HR' },
-  { name: 'HR, productivity and KPIs', desc: 'We design structure, job descriptions, person-hour productivity and performance indicators.', out: 'Structure, KPI framework', who: 'HR, productivity and KPIs' },
+  { name: 'HR, productivity and KPIs', desc: 'We design structure, job descriptions, person-hour productivity and performance indicators.', out: 'Structure, KPI framework', who: 'HR and productivity consultants' },
   { name: 'Change management', desc: 'We help staff adopt and embed new strategies, processes and systems through communication and training.', out: 'Change plan, training', who: 'HR, strategy' },
 ];
 

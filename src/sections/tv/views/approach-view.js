@@ -46,7 +46,7 @@ export default function ApproachView() {
 
       <aside className="cols2" style={{ display: "grid", gridTemplateColumns: "minmax(0, 0.9fr) minmax(0, 2fr)", gap: "32px", alignItems: "center", marginTop: "48px", padding: "32px", background: "#0d1b2a", color: "#e9edf3", borderRadius: "6px" }}>
       <h2 style={{ margin: "0", fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "26px", color: "#ffffff" }}>Өөрчлөлтийн менежмент шат бүрт</h2>
-      <p style={{ margin: "0", fontSize: "16px", color: "rgba(233,237,243,0.78)" }}>Шинэ стратеги, процесс, систем хүмүүс хүлээн авч хэрэглэж байж үр дүнгээ өгнө. Иймд ажилтнуудын оролцоо, сургалт, харилцааг эхнээс нь төлөвлөж, шат бүрт хэрэгжүүлнэ.</p>
+      <p style={{ margin: "0", fontSize: "16px", color: "rgba(233,237,243,0.78)" }}>Шинэ стратеги, процесс, системийг хүмүүс хүлээн авч хэрэглэж байж үр дүнгээ өгнө. Иймд ажилтнуудын оролцоо, сургалт, харилцааг эхнээс нь төлөвлөж, шат бүрт хэрэгжүүлнэ.</p>
       </aside>
       </div>
       </section>

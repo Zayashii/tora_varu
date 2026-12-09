@@ -81,7 +81,7 @@ export default function EnContactView() {
       <div><dt style={{ fontSize: "13px", color: "#586477" }}>Phone</dt><dd style={{ margin: "2px 0 0" }}>+976 9995 4236 · B. Munkhzaya<br />+976 8003 7040 · V. Baldandorj</dd></div>
       <div><dt style={{ fontSize: "13px", color: "#586477" }}>Address</dt><dd style={{ margin: "2px 0 0" }}>Room 506, 5th floor, Garuda Business Center, Usnii Street, 2nd khoroo, Sukhbaatar District, Ulaanbaatar, Mongolia</dd></div>
       </dl>
-      <div style={{ marginTop: "32px", height: "200px", border: "1px dashed #b5bfcd", borderRadius: "6px", background: "#eceff4", display: "flex", alignItems: "center", justifyContent: "center", color: "#586477", fontSize: "14px" }}>Map (location to be added)</div>
+      <div style={{ marginTop: "32px" }}><iframe title="Tora Varu — Garuda Business Center location" src="https://www.google.com/maps?q=47.910524,106.907805&z=17&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" style={{ display: "block", width: "100%", height: "260px", border: "1px solid #d6dce6", borderRadius: "6px" }} /><a href="https://maps.app.goo.gl/XZFkpf6MKUcSeLDP7" target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", marginTop: "10px", fontSize: "14px", fontWeight: "600" }}>Open in Google Maps ↗</a></div>
       </div>
 
       <form onSubmit={onSubmit} noValidate style={{ background: "#ffffff", border: "1px solid #d6dce6", borderRadius: "6px", padding: "40px", display: "grid", gap: "20px" }}>

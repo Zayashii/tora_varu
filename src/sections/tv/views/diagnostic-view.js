@@ -17,7 +17,7 @@ export default function DiagnosticView() {
       </div>
       </div>
       <dl style={{ margin: "0", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1px", background: "rgba(233,237,243,0.16)", border: "1px solid rgba(233,237,243,0.16)", borderRadius: "6px", overflow: "hidden" }}>
-      <div style={{ background: "#0d1b2a", padding: "24px" }}><dt style={{ fontSize: "13px", color: "rgba(233,237,243,0.6)" }}>Хугацаа</dt><dd style={{ margin: "6px 0 0", fontFamily: "'Source Serif 4', Georgia, serif", fontSize: "26px", color: "#ffffff" }}>[ХУГАЦАА]</dd></div>
+      <div style={{ background: "#0d1b2a", padding: "24px" }}><dt style={{ fontSize: "13px", color: "rgba(233,237,243,0.6)" }}>Хугацаа</dt><dd style={{ margin: "6px 0 0", fontFamily: "'Source Serif 4', Georgia, serif", fontSize: "18px", lineHeight: "1.3", color: "#ffffff" }}>Эхний уулзалтын дараа тогтооно</dd></div>
       <div style={{ background: "#0d1b2a", padding: "24px" }}><dt style={{ fontSize: "13px", color: "rgba(233,237,243,0.6)" }}>Төлбөр</dt><dd style={{ margin: "6px 0 0", fontFamily: "'Source Serif 4', Georgia, serif", fontSize: "26px", color: "#ffffff" }}>Хүн цагаар</dd></div>
       <div style={{ background: "#0d1b2a", padding: "24px" }}><dt style={{ fontSize: "13px", color: "rgba(233,237,243,0.6)" }}>Баг</dt><dd style={{ margin: "6px 0 0", fontFamily: "'Source Serif 4', Georgia, serif", fontSize: "26px", color: "#ffffff" }}>2–4 зөвлөх</dd></div>
       <div style={{ background: "#0d1b2a", padding: "24px" }}><dt style={{ fontSize: "13px", color: "rgba(233,237,243,0.6)" }}>Үр дүн</dt><dd style={{ margin: "6px 0 0", fontFamily: "'Source Serif 4', Georgia, serif", fontSize: "26px", color: "#ffffff" }}>Тайлан, зөвлөмж</dd></div>
@@ -47,7 +47,7 @@ export default function DiagnosticView() {
       <div style={{ borderTop: "2px solid #173b6c", paddingTop: "18px" }}><h3 style={{ margin: "0 0 6px", fontSize: "19px" }}>Давхардал, цоорхой</h3><p style={{ margin: "0", color: "#586477", fontSize: "15.5px" }}>Ижил үүрэгтэй систем, гараар хийгддэг ажлууд, системгүй үлдсэн процессууд.</p></div>
       <div style={{ borderTop: "2px solid #173b6c", paddingTop: "18px" }}><h3 style={{ margin: "0 0 6px", fontSize: "19px" }}>Өгөгдөл, тайлан</h3><p style={{ margin: "0", color: "#586477", fontSize: "15.5px" }}>Мастер дата, өгөгдлийн чанар, нэг эх сурвалжтай тайлан гаргах боломж.</p></div>
       <div style={{ borderTop: "2px solid #173b6c", paddingTop: "18px" }}><h3 style={{ margin: "0 0 6px", fontSize: "19px" }}>Интеграци</h3><p style={{ margin: "0", color: "#586477", fontSize: "15.5px" }}>Системүүд хоорондоо хэрхэн холбогдож, өгөгдөл дамжуулж байгаа.</p></div>
-      <div style={{ borderTop: "2px solid #173b6c", paddingTop: "18px" }}><h3 style={{ margin: "0 0 6px", fontSize: "19px" }}>Хэрэглээ, ур чадвар</h3><p style={{ margin: "0", color: "#586477", fontSize: "15.5px" }}>Ажилтнууд системийг бүрэн ашиглаж чадаж байна уу, сургалтын хэрэгцээ.</p></div>
+      <div style={{ borderTop: "2px solid #173b6c", paddingTop: "18px" }}><h3 style={{ margin: "0 0 6px", fontSize: "19px" }}>Хэрэглээ, ур чадвар</h3><p style={{ margin: "0", color: "#586477", fontSize: "15.5px" }}>Ажилтнууд системийг бүрэн ашиглаж чадаж байгаа эсэх, сургалтын хэрэгцээ.</p></div>
       <div style={{ borderTop: "2px solid #173b6c", paddingTop: "18px" }}><h3 style={{ margin: "0 0 6px", fontSize: "19px" }}>Зардал, гэрээ</h3><p style={{ margin: "0", color: "#586477", fontSize: "15.5px" }}>Лиценз, засвар үйлчилгээний зардал, нийлүүлэгчийн гэрээний нөхцөл, эрсдэл.</p></div>
       </div>
       </div>

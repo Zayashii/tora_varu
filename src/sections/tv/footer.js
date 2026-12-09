@@ -9,7 +9,7 @@ import { href } from './nav';
 const T = {
   mn: {
     brand: 'Тора Вару',
-    tagline: 'Стратеги, менежмент, дижитал шилжилтийн зөвлөх агентлаг.',
+    tagline: 'Стратеги, менежмент, дижитал шилжилтийн зөвлөх баг.',
     services: 'Үйлчилгээ',
     servicesLinks: [
       ['/diagnostic', 'Системийн оношилгоо'],
@@ -31,7 +31,7 @@ const T = {
   },
   en: {
     brand: 'Tora Varu',
-    tagline: 'A strategy, management and digital transformation consultancy.',
+    tagline: 'A strategy, management and digital transformation consulting team.',
     services: 'Services',
     servicesLinks: [
       ['/diagnostic', 'System diagnostic'],

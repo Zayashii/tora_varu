@@ -17,7 +17,7 @@ export default function EnDiagnosticView() {
       </div>
       </div>
       <dl style={{ margin: "0", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1px", background: "rgba(233,237,243,0.16)", border: "1px solid rgba(233,237,243,0.16)", borderRadius: "6px", overflow: "hidden" }}>
-      <div style={{ background: "#0d1b2a", padding: "24px" }}><dt style={{ fontSize: "13px", color: "rgba(233,237,243,0.6)" }}>Duration</dt><dd style={{ margin: "6px 0 0", fontFamily: "'Source Serif 4', Georgia, serif", fontSize: "26px", color: "#ffffff" }}>[DURATION]</dd></div>
+      <div style={{ background: "#0d1b2a", padding: "24px" }}><dt style={{ fontSize: "13px", color: "rgba(233,237,243,0.6)" }}>Duration</dt><dd style={{ margin: "6px 0 0", fontFamily: "'Source Serif 4', Georgia, serif", fontSize: "18px", lineHeight: "1.3", color: "#ffffff" }}>Set after the first meeting</dd></div>
       <div style={{ background: "#0d1b2a", padding: "24px" }}><dt style={{ fontSize: "13px", color: "rgba(233,237,243,0.6)" }}>Fee</dt><dd style={{ margin: "6px 0 0", fontFamily: "'Source Serif 4', Georgia, serif", fontSize: "26px", color: "#ffffff" }}>By person-hour</dd></div>
       <div style={{ background: "#0d1b2a", padding: "24px" }}><dt style={{ fontSize: "13px", color: "rgba(233,237,243,0.6)" }}>Team</dt><dd style={{ margin: "6px 0 0", fontFamily: "'Source Serif 4', Georgia, serif", fontSize: "26px", color: "#ffffff" }}>2–4 consultants</dd></div>
       <div style={{ background: "#0d1b2a", padding: "24px" }}><dt style={{ fontSize: "13px", color: "rgba(233,237,243,0.6)" }}>Outcome</dt><dd style={{ margin: "6px 0 0", fontFamily: "'Source Serif 4', Georgia, serif", fontSize: "26px", color: "#ffffff" }}>Report and recommendations</dd></div>

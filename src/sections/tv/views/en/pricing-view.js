@@ -58,7 +58,7 @@ export default function EnPricingView() {
       <div className="calc-row"><span>Research and delivery · 80,000₮</span><label><span style={{ position: "absolute", left: "-9999px" }}>Research hours</span><input type="number" min="0" value={hR} onChange={setR} style={{ width: "100%", boxSizing: "border-box", minHeight: "40px", padding: "0 10px", border: "1px solid #d6dce6", borderRadius: "6px", font: "inherit" }} /></label><span style={{ textAlign: "right" }}>{sumR}</span></div>
       <div className="calc-row"><span>Analysis and decisions · 155,000₮</span><label><span style={{ position: "absolute", left: "-9999px" }}>Analysis hours</span><input type="number" min="0" value={hD} onChange={setD} style={{ width: "100%", boxSizing: "border-box", minHeight: "40px", padding: "0 10px", border: "1px solid #d6dce6", borderRadius: "6px", font: "inherit" }} /></label><span style={{ textAlign: "right" }}>{sumD}</span></div>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", paddingTop: "20px" }}><strong>Total (approx.)</strong><span style={{ fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "34px", color: "#173b6c" }}>{total}</span></div>
-      <p style={{ margin: "8px 0 0", fontSize: "13px", color: "#586477" }}>VAT included: [TO CONFIRM]</p>
+      <p style={{ margin: "8px 0 0", fontSize: "13px", color: "#586477" }}>Prices include VAT.</p>
       </div>
       </div>
       </section>
@@ -69,7 +69,7 @@ export default function EnPricingView() {
       <div style={{ borderTop: "1px solid #0d1b2a" }}>
       <details open style={{ padding: "20px 0", borderBottom: "1px solid #d6dce6" }}><summary style={{ fontWeight: "600", fontSize: "17px", cursor: "pointer" }}>Who decides which rate applies?</summary><p style={{ margin: "10px 0 0", color: "#586477" }}>When we agree the scope, we decide together which rate applies to each task and put it in the contract.</p></details>
       <details style={{ padding: "20px 0", borderBottom: "1px solid #d6dce6" }}><summary style={{ fontWeight: "600", fontSize: "17px", cursor: "pointer" }}>How are hours tracked?</summary><p style={{ margin: "10px 0 0", color: "#586477" }}>Every month you receive a timesheet broken down by consultant, task and rate.</p></details>
-      <details style={{ padding: "20px 0", borderBottom: "1px solid #d6dce6" }}><summary style={{ fontWeight: "600", fontSize: "17px", cursor: "pointer" }}>Is the introductory meeting paid?</summary><p style={{ margin: "10px 0 0", color: "#586477" }}>[TO CONFIRM]</p></details>
+      <details style={{ padding: "20px 0", borderBottom: "1px solid #d6dce6" }}><summary style={{ fontWeight: "600", fontSize: "17px", cursor: "pointer" }}>Is the introductory meeting paid?</summary><p style={{ margin: "10px 0 0", color: "#586477" }}>No. The introductory meeting is free.</p></details>
       </div>
       </div>
       </section>

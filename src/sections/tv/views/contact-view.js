@@ -81,7 +81,7 @@ export default function ContactView() {
       <div><dt style={{ fontSize: "13px", color: "#586477" }}>Утас</dt><dd style={{ margin: "2px 0 0" }}>9995 4236 · Б.Мөнхзаяа<br />8003 7040 · В.Балдандорж</dd></div>
       <div><dt style={{ fontSize: "13px", color: "#586477" }}>Хаяг</dt><dd style={{ margin: "2px 0 0" }}>Улаанбаатар, Сүхбаатар дүүрэг, 2-р хороо, Усны гудамж, Гаруда бизнес төв, 5 давхар, 506 тоот</dd></div>
       </dl>
-      <div style={{ marginTop: "32px", height: "200px", border: "1px dashed #b5bfcd", borderRadius: "6px", background: "#eceff4", display: "flex", alignItems: "center", justifyContent: "center", color: "#586477", fontSize: "14px" }}>Газрын зураг (байршил оруулна)</div>
+      <div style={{ marginTop: "32px" }}><iframe title="Тора Вару — Гаруда бизнес төв, байршил" src="https://www.google.com/maps?q=47.910524,106.907805&z=17&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" style={{ display: "block", width: "100%", height: "260px", border: "1px solid #d6dce6", borderRadius: "6px" }} /><a href="https://maps.app.goo.gl/XZFkpf6MKUcSeLDP7" target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", marginTop: "10px", fontSize: "14px", fontWeight: "600" }}>Google Maps-д нээх ↗</a></div>
       </div>
 
       <form onSubmit={onSubmit} noValidate style={{ background: "#ffffff", border: "1px solid #d6dce6", borderRadius: "6px", padding: "40px", display: "grid", gap: "20px" }}>

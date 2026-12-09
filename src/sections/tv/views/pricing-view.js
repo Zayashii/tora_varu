@@ -58,7 +58,7 @@ export default function PricingView() {
       <div className="calc-row"><span>Судалгаа, гүйцэтгэл · 80,000₮</span><label><span style={{ position: "absolute", left: "-9999px" }}>Судалгааны цаг</span><input type="number" min="0" value={hR} onChange={setR} style={{ width: "100%", boxSizing: "border-box", minHeight: "40px", padding: "0 10px", border: "1px solid #d6dce6", borderRadius: "6px", font: "inherit" }} /></label><span style={{ textAlign: "right" }}>{sumR}</span></div>
       <div className="calc-row"><span>Дүгнэлт, шийдвэр · 155,000₮</span><label><span style={{ position: "absolute", left: "-9999px" }}>Дүгнэлтийн цаг</span><input type="number" min="0" value={hD} onChange={setD} style={{ width: "100%", boxSizing: "border-box", minHeight: "40px", padding: "0 10px", border: "1px solid #d6dce6", borderRadius: "6px", font: "inherit" }} /></label><span style={{ textAlign: "right" }}>{sumD}</span></div>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", paddingTop: "20px" }}><strong>Нийт (ойролцоо)</strong><span style={{ fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "34px", color: "#173b6c" }}>{total}</span></div>
-      <p style={{ margin: "8px 0 0", fontSize: "13px", color: "#586477" }}>НӨАТ орсон эсэх: [ТОДРУУЛАХ]</p>
+      <p style={{ margin: "8px 0 0", fontSize: "13px", color: "#586477" }}>Үнэ НӨАТ орсон.</p>
       </div>
       </div>
       </section>
@@ -69,7 +69,7 @@ export default function PricingView() {
       <div style={{ borderTop: "1px solid #0d1b2a" }}>
       <details open style={{ padding: "20px 0", borderBottom: "1px solid #d6dce6" }}><summary style={{ fontWeight: "600", fontSize: "17px", cursor: "pointer" }}>Аль түвшнээр тооцохыг хэн шийдэх вэ?</summary><p style={{ margin: "10px 0 0", color: "#586477" }}>Ажлын хүрээг тохирохдоо ажил бүрийн түвшинг хамтдаа тодорхойлж, гэрээнд тусгана.</p></details>
       <details style={{ padding: "20px 0", borderBottom: "1px solid #d6dce6" }}><summary style={{ fontWeight: "600", fontSize: "17px", cursor: "pointer" }}>Цагийг хэрхэн хянах вэ?</summary><p style={{ margin: "10px 0 0", color: "#586477" }}>Сар бүр зөвлөх, ажил, түвшингээр задалсан цагийн тайлан ирүүлнэ.</p></details>
-      <details style={{ padding: "20px 0", borderBottom: "1px solid #d6dce6" }}><summary style={{ fontWeight: "600", fontSize: "17px", cursor: "pointer" }}>Танилцах уулзалт төлбөртэй юу?</summary><p style={{ margin: "10px 0 0", color: "#586477" }}>[ТОДРУУЛАХ]</p></details>
+      <details style={{ padding: "20px 0", borderBottom: "1px solid #d6dce6" }}><summary style={{ fontWeight: "600", fontSize: "17px", cursor: "pointer" }}>Танилцах уулзалт төлбөртэй юу?</summary><p style={{ margin: "10px 0 0", color: "#586477" }}>Үгүй. Танилцах уулзалт төлбөргүй.</p></details>
       </div>
       </div>
       </section>

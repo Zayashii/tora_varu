@@ -13,7 +13,7 @@ export default function HomeView() {
       <div className="wrap cols2" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "72px", alignItems: "center" }}>
       <div>
       <h1 className="h1" style={{ margin: "0", fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "clamp(44px, min(5.6vw, 10vh), 80px)", lineHeight: "1.02", letterSpacing: "-0.025em", maxWidth: "11ch" }}>Стратегиас систем хүртэл</h1>
-      <p style={{ margin: "24px 0 0", fontSize: "19px", color: "#586477", maxWidth: "50ch" }}>Бизнесийн стратеги, менежмент, дижитал шилжилтийн зөвлөх баг. Стратегийг бизнес модель, процесс болгон задалж, тэдгээрийг цахимжуулж автоматжуулах хүртэл нь хамт хэрэгжүүлнэ.</p>
+      <p style={{ margin: "24px 0 0", fontSize: "19px", color: "#586477", maxWidth: "50ch" }}>Бизнесийн стратеги, менежмент, дижитал шилжилтийн зөвлөх баг. Стратегийг бизнес модель, процесс болгон задалж, тэдгээрийг цахимжуулж, автоматжуулах хүртэл нь хамт хэрэгжүүлнэ.</p>
       <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", marginTop: "32px" }}>
       <Link href="/contact" style={{ display: "inline-flex", alignItems: "center", minHeight: "48px", padding: "0 24px", borderRadius: "6px", background: "#173b6c", color: "#ffffff", fontWeight: "600", fontSize: "15px", textDecoration: "none" }}>Уулзалт товлох</Link>
       <Link href="/diagnostic" style={{ display: "inline-flex", alignItems: "center", minHeight: "48px", padding: "0 24px", borderRadius: "6px", border: "1.5px solid #173b6c", color: "#173b6c", fontWeight: "600", fontSize: "15px", textDecoration: "none" }}>Системийн оношилгоо</Link>
@@ -28,7 +28,7 @@ export default function HomeView() {
       <li style={{ marginRight: "18%", display: "flex", alignItems: "center", gap: "16px", minHeight: "84px", padding: "16px 22px", borderRadius: "6px", background: "#0d1b2a", color: "#ffffff" }}><span style={{ flex: "none", width: "30px", height: "30px", border: "1.5px solid #ffffff", borderRadius: "50%", display: "grid", placeItems: "center", fontSize: "14px", fontWeight: "600" }}>1</span><span style={{ display: "flex", flexDirection: "column" }}><span style={{ fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "22px" }}>Стратеги</span><span style={{ fontSize: "14px", opacity: "0.78" }}>Зорилго, зорилт, KPI</span></span></li>
       <li style={{ marginLeft: "6%", marginRight: "12%", display: "flex", alignItems: "center", gap: "16px", minHeight: "84px", padding: "16px 22px", borderRadius: "6px", background: "#173b6c", color: "#ffffff" }}><span style={{ flex: "none", width: "30px", height: "30px", border: "1.5px solid #ffffff", borderRadius: "50%", display: "grid", placeItems: "center", fontSize: "14px", fontWeight: "600" }}>2</span><span style={{ display: "flex", flexDirection: "column" }}><span style={{ fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "22px" }}>Бизнес модель</span><span style={{ fontSize: "14px", opacity: "0.78" }}>Үнэ цэнэ, орлого, түнш</span></span></li>
       <li style={{ marginLeft: "12%", marginRight: "6%", display: "flex", alignItems: "center", gap: "16px", minHeight: "84px", padding: "16px 22px", borderRadius: "6px", background: "#2d5b94", color: "#ffffff" }}><span style={{ flex: "none", width: "30px", height: "30px", border: "1.5px solid #ffffff", borderRadius: "50%", display: "grid", placeItems: "center", fontSize: "14px", fontWeight: "600" }}>3</span><span style={{ display: "flex", flexDirection: "column" }}><span style={{ fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "22px" }}>Бизнес процесс</span><span style={{ fontSize: "14px", opacity: "0.78" }}>Урсгал, үүрэг, стандарт</span></span></li>
-      <li style={{ marginLeft: "18%", display: "flex", alignItems: "center", gap: "16px", minHeight: "84px", padding: "16px 22px", borderRadius: "6px", background: "#ffffff", color: "#0d1b2a", border: "1.5px solid #173b6c" }}><span style={{ flex: "none", width: "30px", height: "30px", border: "1.5px solid #a9803f", color: "#a9803f", borderRadius: "50%", display: "grid", placeItems: "center", fontSize: "14px", fontWeight: "600" }}>4</span><span style={{ display: "flex", flexDirection: "column" }}><span style={{ fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "22px" }}>Систем</span><span style={{ fontSize: "14px", color: "#586477" }}>Цахимжуулалт, автоматжуулалт</span></span></li>
+      <li style={{ marginLeft: "18%", display: "flex", alignItems: "center", gap: "16px", minHeight: "84px", padding: "16px 22px", borderRadius: "6px", background: "#ffffff", color: "#0d1b2a", border: "1.5px solid #173b6c" }}><span style={{ flex: "none", width: "30px", height: "30px", border: "1.5px solid #a9803f", color: "#a9803f", borderRadius: "50%", display: "grid", placeItems: "center", fontSize: "14px", fontWeight: "600" }}>4</span><span style={{ display: "flex", flexDirection: "column" }}><span style={{ fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "22px" }}>Цахимжуулалт</span><span style={{ fontSize: "14px", color: "#586477" }}>Систем, автоматжуулалт</span></span></li>
       </ol>
       </div>
       </section>
@@ -84,19 +84,19 @@ export default function HomeView() {
       <div>
       <h3 style={{ margin: "0", paddingBottom: "12px", borderBottom: "2px solid #0d1b2a", fontSize: "14px", fontWeight: "600", color: "#173b6c" }}>Стратеги ба менежмент</h3>
       <ul style={{ margin: "0", padding: "0", listStyle: "none" }}>
-      <li style={{ padding: "16px 0", borderBottom: "1px solid #d6dce6", fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "20px" }}>Стратегийн зөвлөгөө</li>
-      <li style={{ padding: "16px 0", borderBottom: "1px solid #d6dce6", fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "20px" }}>Бизнес модель боловсруулах</li>
-      <li style={{ padding: "16px 0", borderBottom: "1px solid #d6dce6", fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "20px" }}>Бизнес процессын хөгжүүлэлт</li>
+      <li style={{ padding: "16px 0", borderBottom: "1px solid #d6dce6", fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "20px" }}>Бизнесийн стратеги</li>
+      <li style={{ padding: "16px 0", borderBottom: "1px solid #d6dce6", fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "20px" }}>Бизнес модель</li>
+      <li style={{ padding: "16px 0", borderBottom: "1px solid #d6dce6", fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "20px" }}>Бизнес процесс</li>
       <li style={{ padding: "16px 0", borderBottom: "1px solid #d6dce6", fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "20px" }}>Өөрчлөлтийн менежмент</li>
-      <li style={{ padding: "16px 0", borderBottom: "1px solid #d6dce6", fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "20px" }}>Бүтээмж ба KPI</li>
+      <li style={{ padding: "16px 0", borderBottom: "1px solid #d6dce6", fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "20px" }}>Хүний нөөц, бүтээмж, KPI</li>
       </ul>
       </div>
       <div>
       <h3 style={{ margin: "0", paddingBottom: "12px", borderBottom: "2px solid #0d1b2a", fontSize: "14px", fontWeight: "600", color: "#173b6c" }}>Систем ба технологи</h3>
       <ul style={{ margin: "0", padding: "0", listStyle: "none" }}>
-      <li style={{ padding: "16px 0", borderBottom: "1px solid #d6dce6", fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "20px" }}>Дижитал шилжилт, автоматжуулалт</li>
-      <li style={{ padding: "16px 0", borderBottom: "1px solid #d6dce6", fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "20px" }}>Системийн шинжилгээ, шаардлага</li>
-      <li style={{ padding: "16px 0", borderBottom: "1px solid #d6dce6", fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "20px" }}>Одоогийн системийн үнэлгээ</li>
+      <li style={{ padding: "16px 0", borderBottom: "1px solid #d6dce6", fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "20px" }}>Цахимжуулалт, нэвтрүүлэлт</li>
+      <li style={{ padding: "16px 0", borderBottom: "1px solid #d6dce6", fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "20px" }}>Системийн шаардлага, архитектур</li>
+      <li style={{ padding: "16px 0", borderBottom: "1px solid #d6dce6", fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "20px" }}>Системийн оношилгоо</li>
       </ul>
       <Link href="/services" style={{ display: "inline-block", marginTop: "28px", fontWeight: "600", fontSize: "15.5px", textUnderlineOffset: "5px" }}>Бүх үйлчилгээг үзэх</Link>
       </div>
@@ -116,8 +116,8 @@ export default function HomeView() {
       <Link href="/pricing" style={{ fontWeight: "600", fontSize: "15.5px", textUnderlineOffset: "5px" }}>Үнийн дэлгэрэнгүй</Link>
       </div>
       <div className="cols2" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "16px" }}>
-      <div style={{ background: "#ffffff", border: "1px solid #d6dce6", borderRadius: "6px", padding: "28px" }}><p style={{ margin: "0", fontSize: "15px", fontWeight: "600" }}>Судалгаа, гүйцэтгэл</p><p style={{ margin: "14px 0 0", fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "40px", lineHeight: "1", color: "#173b6c" }}>80,000₮</p><p style={{ margin: "6px 0 0", fontSize: "14px", color: "#586477" }}>нэг цаг</p></div>
-      <div style={{ background: "#0d1b2a", borderRadius: "6px", padding: "28px", color: "#e9edf3" }}><p style={{ margin: "0", fontSize: "15px", fontWeight: "600" }}>Дүгнэлт, шийдвэр гаргалт</p><p style={{ margin: "14px 0 0", fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "40px", lineHeight: "1", color: "#d2ad6a" }}>155,000₮</p><p style={{ margin: "6px 0 0", fontSize: "14px", color: "rgba(233,237,243,0.74)" }}>нэг цаг</p></div>
+      <div style={{ background: "#ffffff", border: "1px solid #d6dce6", borderRadius: "6px", padding: "28px" }}><p style={{ margin: "0", fontSize: "15px", fontWeight: "600" }}>Судалгаа, гүйцэтгэл</p><p style={{ margin: "14px 0 0", fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "40px", lineHeight: "1", color: "#173b6c" }}>80,000₮</p><p style={{ margin: "6px 0 0", fontSize: "14px", color: "#586477" }}>хүн цаг</p></div>
+      <div style={{ background: "#0d1b2a", borderRadius: "6px", padding: "28px", color: "#e9edf3" }}><p style={{ margin: "0", fontSize: "15px", fontWeight: "600" }}>Дүгнэлт, шийдвэр гаргалт</p><p style={{ margin: "14px 0 0", fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "40px", lineHeight: "1", color: "#d2ad6a" }}>155,000₮</p><p style={{ margin: "6px 0 0", fontSize: "14px", color: "rgba(233,237,243,0.74)" }}>хүн цаг</p></div>
       </div>
       </div>
       </section>
