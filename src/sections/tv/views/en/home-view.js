@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import HeroSteps from '../../hero-steps';
 
 import Partners from '../../partners';
 import Projects from '../../projects';
@@ -24,12 +25,7 @@ export default function EnHomeView() {
       <div style={{ display: "flex", flexDirection: "column-reverse" }}><dt style={{ fontSize: "14px", color: "#586477" }}>years of experience</dt><dd style={{ margin: "0", fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "34px", lineHeight: "1.1", color: "#173b6c" }}>10+</dd></div>
       </dl>
       </div>
-      <ol className="cascade" aria-label="Four layers from strategy to systems" style={{ margin: "0", padding: "0", listStyle: "none", display: "flex", flexDirection: "column", gap: "14px" }}>
-      <li style={{ marginRight: "18%", display: "flex", alignItems: "center", gap: "16px", minHeight: "84px", padding: "16px 22px", borderRadius: "6px", background: "#0d1b2a", color: "#ffffff" }}><span style={{ flex: "none", width: "30px", height: "30px", border: "1.5px solid #ffffff", borderRadius: "50%", display: "grid", placeItems: "center", fontSize: "14px", fontWeight: "600" }}>1</span><span style={{ display: "flex", flexDirection: "column" }}><span style={{ fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "22px" }}>Strategy</span><span style={{ fontSize: "14px", opacity: "0.78" }}>Goals, objectives, KPIs</span></span></li>
-      <li style={{ marginLeft: "6%", marginRight: "12%", display: "flex", alignItems: "center", gap: "16px", minHeight: "84px", padding: "16px 22px", borderRadius: "6px", background: "#173b6c", color: "#ffffff" }}><span style={{ flex: "none", width: "30px", height: "30px", border: "1.5px solid #ffffff", borderRadius: "50%", display: "grid", placeItems: "center", fontSize: "14px", fontWeight: "600" }}>2</span><span style={{ display: "flex", flexDirection: "column" }}><span style={{ fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "22px" }}>Business model</span><span style={{ fontSize: "14px", opacity: "0.78" }}>Value, revenue, partners</span></span></li>
-      <li style={{ marginLeft: "12%", marginRight: "6%", display: "flex", alignItems: "center", gap: "16px", minHeight: "84px", padding: "16px 22px", borderRadius: "6px", background: "#2d5b94", color: "#ffffff" }}><span style={{ flex: "none", width: "30px", height: "30px", border: "1.5px solid #ffffff", borderRadius: "50%", display: "grid", placeItems: "center", fontSize: "14px", fontWeight: "600" }}>3</span><span style={{ display: "flex", flexDirection: "column" }}><span style={{ fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "22px" }}>Business processes</span><span style={{ fontSize: "14px", opacity: "0.78" }}>Flows, roles, standards</span></span></li>
-      <li style={{ marginLeft: "18%", display: "flex", alignItems: "center", gap: "16px", minHeight: "84px", padding: "16px 22px", borderRadius: "6px", background: "#ffffff", color: "#0d1b2a", border: "1.5px solid #173b6c" }}><span style={{ flex: "none", width: "30px", height: "30px", border: "1.5px solid #a9803f", color: "#a9803f", borderRadius: "50%", display: "grid", placeItems: "center", fontSize: "14px", fontWeight: "600" }}>4</span><span style={{ display: "flex", flexDirection: "column" }}><span style={{ fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "22px" }}>Digitalisation</span><span style={{ fontSize: "14px", color: "#586477" }}>Systems, automation</span></span></li>
-      </ol>
+      <HeroSteps lang="en" />
       </div>
       </section>
 
