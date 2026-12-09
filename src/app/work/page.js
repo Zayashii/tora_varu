@@ -6,7 +6,7 @@ import WorkView from 'src/sections/tv/views/work-view';
 export const metadata = {
   title: 'Төслүүд — Тора Вару',
   description:
-    'Санхүү, үйлдвэрлэл, худалдаа, спортын салбарт хэрэгжүүлсэн стратеги, процесс, системийн төслүүд.',
+    'Хурган Зээл, MASU, E-Admin зэрэг өөрсдийн бүтээгдэхүүн болон Бичил Глобус, Ultimate ERP, Соно, Vivid Mongolia, Carely, Brothers Team төслүүдийн асуудал, шийдэл, үр дүн.',
   alternates: {
     canonical: '/work',
     languages: { mn: '/work', en: '/en/work' },

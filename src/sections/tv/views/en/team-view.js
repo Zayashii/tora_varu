@@ -33,12 +33,12 @@ export default function EnTeamView() {
       <div className="wrap">
       <h2 style={{ margin: "0 0 32px", fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "34px" }}>Core team</h2>
       <div className="cols2" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "24px" }}>
-      <article style={{ display: "flex", gap: "24px", background: "#ffffff", border: "1px solid #d6dce6", borderRadius: "6px", padding: "28px" }}>
-      <div style={{ flex: "none", width: "96px", height: "96px", borderRadius: "6px", background: "#eceff4", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'Source Serif 4', Georgia, serif", fontSize: "32px", color: "#173b6c" }}>BM</div>
+      <article className="tm-card" style={{ display: "flex", gap: "28px", alignItems: "flex-start", background: "#ffffff", border: "1px solid #d6dce6", borderRadius: "6px", padding: "28px" }}>
+      <img src="/team/munkhzaya.jpg" alt="B. Munkhzaya" width="144" height="180" loading="lazy" decoding="async" style={{ flex: "none", display: "block", width: "144px", height: "180px", borderRadius: "6px", objectFit: "cover", background: "#eceff4" }} />
       <div><h3 style={{ margin: "0", fontSize: "22px" }}>B. Munkhzaya</h3><p style={{ margin: "2px 0 12px", fontWeight: "600", color: "#8a6730", fontSize: "15px" }}>Chief Executive Officer · project manager</p><p style={{ margin: "0 0 12px", color: "#586477", fontSize: "15px" }}>Responsible for project scope, schedule and client relations.</p><p style={{ margin: "0", fontSize: "14px" }}>9995 4236 · munkhzaya@toravaru.mn</p></div>
       </article>
-      <article style={{ display: "flex", gap: "24px", background: "#ffffff", border: "1px solid #d6dce6", borderRadius: "6px", padding: "28px" }}>
-      <div style={{ flex: "none", width: "96px", height: "96px", borderRadius: "6px", background: "#eceff4", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'Source Serif 4', Georgia, serif", fontSize: "32px", color: "#173b6c" }}>VB</div>
+      <article className="tm-card" style={{ display: "flex", gap: "28px", alignItems: "flex-start", background: "#ffffff", border: "1px solid #d6dce6", borderRadius: "6px", padding: "28px" }}>
+      <img src="/team/baldandorj.jpg" alt="V. Baldandorj" width="144" height="180" loading="lazy" decoding="async" style={{ flex: "none", display: "block", width: "144px", height: "180px", borderRadius: "6px", objectFit: "cover", background: "#eceff4" }} />
       <div><h3 style={{ margin: "0", fontSize: "22px" }}>V. Baldandorj</h3><p style={{ margin: "2px 0 12px", fontWeight: "600", color: "#8a6730", fontSize: "15px" }}>Founder · senior consultant, business analyst</p><p style={{ margin: "0 0 12px", color: "#586477", fontSize: "15px" }}>Has led ERP, lending system and process projects since 2016.</p><p style={{ margin: "0", fontSize: "14px" }}>8003 7040 · baldandorj.v@gmail.com</p></div>
       </article>
       </div>
