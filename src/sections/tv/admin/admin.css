@@ -524,3 +524,29 @@
     align-items: stretch;
   }
 }
+
+/* Google Calendar төлөв */
+.tva-cal-card {
+  margin-bottom: 24px;
+  padding: 16px 20px;
+  display: grid;
+  gap: 6px;
+  border-left: 4px solid #b9c1cc;
+}
+.tva-cal-card.is-ok {
+  border-left-color: #3f8f63;
+}
+.tva-cal-card.is-error {
+  border-left-color: #a23b3b;
+}
+.tva-cal-title {
+  margin: 0;
+  font-weight: 700;
+}
+.tva-small {
+  font-size: 12px;
+  word-break: break-word;
+}
+.tva-cal {
+  margin-left: 10px;
+}

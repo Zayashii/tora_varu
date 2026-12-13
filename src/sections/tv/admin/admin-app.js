@@ -27,6 +27,7 @@ const ERRORS = {
   db_error: 'Өгөгдлийн сантай холбогдоход алдаа гарлаа. Дахин оролдоно уу.',
   booked_or_missing: 'Энэ цаг захиалагдсан тул устгах боломжгүй.',
   forbidden: 'Хүсэлт зөвшөөрөгдсөнгүй.',
+  slot_conflict: 'Тэр цагт өөр уулзалт товлогдсон тул сэргээх боломжгүй.',
 };
 const errText = (code) => ERRORS[code] || 'Алдаа гарлаа. Дахин оролдоно уу.';
 
@@ -65,11 +66,11 @@ const dowOf = (dateStr) => {
 // ----------------------------------------------------------------------
 
 export default function AdminApp() {
-  const [state, setState] = useState({ loading: true, admin: null, config: null });
+  const [state, setState] = useState({ loading: true, admin: null, config: null, gcal: null });
 
   const refreshMe = useCallback(async () => {
     const { data } = await api('/api/admin/me');
-    setState({ loading: false, admin: data.admin || null, config: data.config || null });
+    setState({ loading: false, admin: data.admin || null, config: data.config || null, gcal: data.gcal || null });
   }, []);
 
   useEffect(() => {
@@ -100,7 +101,7 @@ export default function AdminApp() {
         </div>
       )}
       {state.admin ? (
-        <Dashboard admin={state.admin} onLogout={logout} onExpired={() => setState((s) => ({ ...s, admin: null }))} />
+        <Dashboard admin={state.admin} gcal={state.gcal} onLogout={logout} onExpired={() => setState((s) => ({ ...s, admin: null }))} />
       ) : (
         <Login config={state.config} onDone={refreshMe} />
       )}
@@ -169,7 +170,7 @@ function Login({ config, onDone }) {
 
 // ----------------------------------------------------------------------
 
-function Dashboard({ admin, onLogout, onExpired }) {
+function Dashboard({ admin, gcal, onLogout, onExpired }) {
   const [tab, setTab] = useState('meetings');
   const [meetings, setMeetings] = useState(null);
   const [slots, setSlots] = useState(null);
@@ -229,7 +230,7 @@ function Dashboard({ admin, onLogout, onExpired }) {
         {tab === 'meetings' ? (
           <Meetings meetings={meetings} call={call} reload={() => { loadMeetings(); loadSlots(); }} setMeetings={setMeetings} />
         ) : (
-          <Slots slots={slots} call={call} reload={loadSlots} />
+          <Slots slots={slots} call={call} reload={loadSlots} gcal={gcal} />
         )}
       </main>
     </>
@@ -349,6 +350,7 @@ function MeetingCard({ m, onUpdate }) {
       {m.slot_date ? (
         <p className="tva-slot">
           <strong>Товлосон цаг:</strong> {m.slot_date} ({dowOf(m.slot_date)}) {m.slot_time}–{addMinutes(m.slot_time, m.slot_duration || 60)}
+          {m.in_calendar && <span className="tva-badge tva-badge-free tva-cal">Календарт нэмэгдсэн</span>}
         </p>
       ) : (
         <p className="tva-slot tva-slot-none">Цаг сонгоогүй — холбогдож тохирно</p>
@@ -372,7 +374,7 @@ function MeetingCard({ m, onUpdate }) {
 
 // ----------------------------------------------------------------------
 
-function Slots({ slots, call, reload }) {
+function Slots({ slots, call, reload, gcal }) {
   const [date, setDate] = useState(todayUB());
   const [times, setTimes] = useState(['10:00', '14:00']);
   const [custom, setCustom] = useState('');
@@ -421,7 +423,7 @@ function Slots({ slots, call, reload }) {
     <section className="tva-slots">
       <form className="tva-card tva-addslots" onSubmit={submit}>
         <h2>Сул цаг нэмэх</h2>
-        <p className="tva-muted">Эдгээр цаг "Уулзалт товлох" хуудсанд харагдаж, хүмүүс шууд сонгож авна. Цаг бүгд Улаанбаатарын цагаар.</p>
+        <p className="tva-muted">Ажлын цагаас гадуурх эсвэл онцгой цаг нэмэх бол энд нэмнэ. Эдгээр цаг "Уулзалт товлох" хуудсанд харагдаж, хүмүүс шууд сонгож авна. Цаг бүгд Улаанбаатарын цагаар.</p>
         <div className="tva-addgrid">
           <label>Өдөр<input type="date" value={date} min={todayUB()} onChange={(e) => setDate(e.target.value)} required /></label>
           <label>Үргэлжлэх хугацаа
@@ -449,7 +451,8 @@ function Slots({ slots, call, reload }) {
       </form>
 
       <div>
-        <h2 className="tva-h2">Удахгүй болох цагууд</h2>
+        <CalendarStatus gcal={gcal} />
+        <h2 className="tva-h2">Гараар нэмсэн цагууд</h2>
         {!slots && <p className="tva-muted">Ачааллаж байна…</p>}
         {slots && !groups.length && <p className="tva-empty">Сул цаг алга. Зүүн талын маягтаар нэмнэ үү.</p>}
         {groups.map(([d, items]) => (
@@ -476,5 +479,42 @@ function Slots({ slots, call, reload }) {
         ))}
       </div>
     </section>
+  );
+}
+
+// ----------------------------------------------------------------------
+
+const DAY_SHORT = ['', 'Да', 'Мя', 'Лх', 'Пү', 'Ба', 'Бя', 'Ня'];
+
+function CalendarStatus({ gcal }) {
+  if (!gcal) return null;
+  if (!gcal.configured) {
+    return (
+      <div className="tva-card tva-cal-card">
+        <p className="tva-cal-title">Google Calendar холбогдоогүй</p>
+        <p className="tva-muted">Одоогоор зөвхөн гараар нэмсэн цагууд сайтад харагдана.{gcal.account ? ` Календараа ${gcal.account} хаягтай хуваалцаж, Vercel дээр GCAL_CALENDAR_IDS тохируулна уу.` : ' Vercel дээр GOOGLE_SERVICE_ACCOUNT_JSON, GCAL_CALENDAR_IDS тохируулна уу.'}</p>
+      </div>
+    );
+  }
+  if (!gcal.ok) {
+    return (
+      <div className="tva-card tva-cal-card is-error">
+        <p className="tva-cal-title">Google Calendar-ийг уншиж чадсангүй</p>
+        <p className="tva-muted">Календарь бүрийг <strong>{gcal.account}</strong> хаягтай "Make changes to events" эрхтэйгээр хуваалцсан эсэхийг шалгана уу. Энэ хооронд зөвхөн гараар нэмсэн цагууд харагдана.</p>
+        <p className="tva-muted tva-small">{gcal.error}</p>
+      </div>
+    );
+  }
+  const w = gcal.work || {};
+  const days = (w.days || []).sort().map((d) => DAY_SHORT[d]).join(', ');
+  const hours = (w.hours || []).map((h) => `${String(h).padStart(2, '0')}:00`).join(', ');
+  return (
+    <div className="tva-card tva-cal-card is-ok">
+      <p className="tva-cal-title">Google Calendar холбогдсон</p>
+      <p className="tva-muted">
+        {gcal.calendars.join(', ')} календарийн завгүй цагийг хасаад ажлын цагаас ({days}; {hours}; {w.minutes} мин) сул цагийг сайтад автоматаар санал болгоно.
+        Захиалсан уулзалт календарт автоматаар нэмэгдэнэ.
+      </p>
+    </div>
   );
 }

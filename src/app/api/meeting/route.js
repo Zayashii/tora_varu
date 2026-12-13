@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server';
-import { ensureSchema, hasDb, localDate, localTime, sql } from '../../../lib/tv/db';
+import { ensureSchema, hasDb, sql } from '../../../lib/tv/db';
+import { SlotTaken, addToCalendar, resolveSlot } from '../../../lib/tv/availability';
+import { ubParts } from '../../../lib/tv/gcal';
 
 // /contact хуудасны "Уулзалт товлох" маягтын хүсэлтийг хүлээн авна.
 //
@@ -100,33 +102,50 @@ async function sendWebhook(data) {
   return 'sent';
 }
 
-const SlotTaken = new Error('slot_taken');
-
-// Хүсэлтийг хадгалж, цаг сонгосон бол тэр цагийг захиална.
-// Цаг аль хэдийн захиалагдсан бол хүсэлтийг буцаан устгаж SlotTaken шиднэ.
+// Хүсэлтийг хадгалж, цаг сонгосон бол тэр цагийг захиална (гараар нэмсэн
+// эсвэл Google Calendar-ийн автомат цаг). Цаг боломжгүй бол SlotTaken шиднэ.
 async function saveToDb(data, slotId) {
   if (!hasDb()) return 'skipped';
   await ensureSchema();
-  const [row] = await sql(
-    `INSERT INTO tv_meetings (kind, name, regno, phone, email, service, message, lang)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING id`,
-    [data.kind, data.name, data.regno, data.phone, data.email, data.service, data.message, data.lang]
-  );
-  const meetingId = row.id;
-  if (slotId) {
-    const [slot] = await sql(
-      `UPDATE tv_slots SET meeting_id = $1
-        WHERE id = $2 AND meeting_id IS NULL AND starts_at > now()
-        RETURNING ${localDate('starts_at')} AS date, ${localTime('starts_at')} AS time, duration_min`,
-      [meetingId, slotId]
+  const slot = slotId ? await resolveSlot(slotId) : null;
+
+  let row;
+  try {
+    [row] = await sql(
+      `INSERT INTO tv_meetings (kind, name, regno, phone, email, service, message, lang, status, slot_start, slot_minutes)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, to_timestamp($10 / 1000.0), $11) RETURNING id`,
+      [
+        data.kind, data.name, data.regno, data.phone, data.email, data.service, data.message, data.lang,
+        slot ? 'scheduled' : 'new', slot ? slot.start : null, slot ? slot.minutes : null,
+      ]
     );
-    if (!slot) {
+  } catch (e) {
+    if (slot && /duplicate key|unique/i.test(String(e.message))) throw SlotTaken; // зэрэг захиалсан
+    throw e;
+  }
+  const meetingId = row.id;
+
+  if (slot && slot.manualId) {
+    const claimed = await sql(
+      'UPDATE tv_slots SET meeting_id = $1 WHERE id = $2 AND meeting_id IS NULL RETURNING id',
+      [meetingId, slot.manualId]
+    );
+    if (!claimed.length) {
       await sql('DELETE FROM tv_meetings WHERE id = $1', [meetingId]);
       throw SlotTaken;
     }
-    await sql(`UPDATE tv_meetings SET slot_id = $1, status = 'scheduled' WHERE id = $2`, [slotId, meetingId]);
-    data.slot = { date: slot.date, time: slot.time, duration: Number(slot.duration_min) };
-    data.slotLabel = `${slot.date} ${slot.time} (${slot.duration_min} мин)`;
+    await sql('UPDATE tv_meetings SET slot_id = $1 WHERE id = $2', [slot.manualId, meetingId]);
+  }
+
+  if (slot) {
+    const p = ubParts(slot.start);
+    data.slot = { date: p.date, time: p.time, duration: slot.minutes };
+    data.slotLabel = `${p.date} ${p.time} (${slot.minutes} мин)`;
+    try {
+      await addToCalendar(meetingId, data, slot.start, slot.minutes);
+    } catch (e) {
+      console.error('[meeting] calendar event failed', e);
+    }
   }
   return 'sent';
 }
@@ -159,7 +178,7 @@ export async function POST(request) {
   }
 
   // Эхлээд сан руу хадгална (сонгосон цаг имэйлд орохын тулд)
-  const slotId = Number.parseInt(payload.slotId, 10) || null;
+  const slotId = payload.slotId ? String(payload.slotId).slice(0, 40) : null;
   let saved;
   try {
     saved = { status: 'fulfilled', value: await saveToDb(data, slotId) };

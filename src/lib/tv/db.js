@@ -79,6 +79,13 @@ const SCHEMA = [
     note text NOT NULL DEFAULT '',
     slot_id int
   )`,
+  // Google Calendar-ийн автомат цагийн захиалга: эхлэх цаг, үргэлжлэх хугацаа, үүсгэсэн календарийн уулзалтууд
+  `ALTER TABLE tv_meetings ADD COLUMN IF NOT EXISTS slot_start timestamptz`,
+  `ALTER TABLE tv_meetings ADD COLUMN IF NOT EXISTS slot_minutes int`,
+  `ALTER TABLE tv_meetings ADD COLUMN IF NOT EXISTS gcal_events text NOT NULL DEFAULT ''`,
+  // Нэг цагт хоёр идэвхтэй уулзалт товлогдохоос хамгаална
+  `CREATE UNIQUE INDEX IF NOT EXISTS tv_meetings_slot_start_active
+     ON tv_meetings (slot_start) WHERE slot_start IS NOT NULL AND status <> 'cancelled'`,
 ];
 
 let ready = null;
