@@ -1,0 +1,526 @@
+/* Тора Вару — админ хэсэг (/admin) */
+.tva {
+  min-height: 100vh;
+  background: #f7f8fa;
+  color: #0d1b2a;
+  font-family: Onest, system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.tva *,
+.tva *::before,
+.tva *::after {
+  box-sizing: border-box;
+}
+.tva a {
+  color: #173b6c;
+}
+.tva h1,
+.tva h2,
+.tva h3 {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-weight: 600;
+  margin: 0;
+}
+.tva-wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.tva-center {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+.tva-muted {
+  color: #586477;
+  font-size: 14px;
+  margin: 0;
+}
+.tva-brand {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #8a6730;
+  text-transform: uppercase;
+}
+.tva-card {
+  background: #ffffff;
+  border: 1px solid #d6dce6;
+  border-radius: 10px;
+  padding: 24px;
+}
+.tva label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.tva input,
+.tva select,
+.tva textarea {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid #d6dce6;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 400;
+  background: #ffffff;
+  color: inherit;
+}
+.tva textarea {
+  padding: 10px 12px;
+  resize: vertical;
+}
+.tva input:focus-visible,
+.tva select:focus-visible,
+.tva textarea:focus-visible,
+.tva button:focus-visible {
+  outline: 2px solid #a9803f;
+  outline-offset: 2px;
+}
+.tva-btn {
+  min-height: 44px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 6px;
+  background: #173b6c;
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tva-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.tva-btn-sm {
+  min-height: 36px;
+  padding: 0 16px;
+  font-size: 14px;
+}
+.tva-btn-ghost {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid #d6dce6;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #173b6c;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tva-link {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: #173b6c;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+.tva-link:hover {
+  text-decoration: underline;
+}
+.tva-ok,
+.tva-err {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+.tva-ok {
+  background: #e7f2ec;
+  color: #1f6b46;
+}
+.tva-err {
+  background: #f8e9e9;
+  color: #a23b3b;
+}
+.tva-err + * {
+  margin-top: 12px;
+}
+.tva-banner {
+  background: #fff6e5;
+  border-bottom: 1px solid #ecd9b0;
+  color: #6b4e17;
+  font-size: 14px;
+  padding: 10px 24px;
+  text-align: center;
+}
+.tva-banner p {
+  margin: 2px 0;
+}
+.tva-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* Нэвтрэх */
+.tva-login {
+  width: min(420px, 100%);
+  display: grid;
+  gap: 16px;
+  padding: 36px;
+}
+.tva-login h1 {
+  font-size: 30px;
+  margin-top: -6px;
+}
+
+/* Толгой, табууд */
+.tva-top {
+  background: #ffffff;
+  border-bottom: 1px solid #d6dce6;
+}
+.tva-top-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+}
+.tva-top-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.tva-tabs {
+  display: flex;
+  gap: 4px;
+  margin: 28px 0 24px;
+  border-bottom: 1px solid #d6dce6;
+}
+.tva-tabs button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  color: #586477;
+  cursor: pointer;
+}
+.tva-tabs button[aria-pressed='true'] {
+  color: #0d1b2a;
+}
+.tva-tabs button[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: -1px;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: #a9803f;
+}
+.tva-count {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 11px;
+  background: #a9803f;
+  color: #ffffff;
+  font-size: 12px;
+  display: inline-grid;
+  place-items: center;
+}
+.tva-count-soft {
+  background: #e6edf6;
+  color: #173b6c;
+}
+
+/* Шүүлтүүр */
+.tva-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.tva-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.tva-chips > button {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid #d6dce6;
+  border-radius: 18px;
+  background: #ffffff;
+  font: inherit;
+  font-size: 14px;
+  color: #0d1b2a;
+  cursor: pointer;
+}
+.tva-chips > button span {
+  color: #586477;
+  margin-left: 2px;
+}
+.tva-chips > button[aria-pressed='true'] {
+  background: #173b6c;
+  border-color: #173b6c;
+  color: #ffffff;
+  font-weight: 600;
+}
+.tva-chips > button[aria-pressed='true'] span {
+  color: #c9d6ea;
+}
+.tva-search {
+  width: min(300px, 100%);
+}
+.tva-empty {
+  padding: 40px;
+  text-align: center;
+  color: #586477;
+  border: 1px dashed #c4ccd8;
+  border-radius: 10px;
+  margin: 0;
+}
+
+/* Хүсэлтийн карт */
+.tva-list {
+  display: grid;
+  gap: 14px;
+  padding-bottom: 64px;
+}
+.tva-meeting {
+  display: grid;
+  gap: 12px;
+  border-left: 4px solid #d6dce6;
+}
+.tva-meeting.st-new {
+  border-left-color: #a9803f;
+}
+.tva-meeting.st-scheduled {
+  border-left-color: #2b5c94;
+}
+.tva-meeting.st-done {
+  border-left-color: #3f8f63;
+}
+.tva-meeting.st-cancelled {
+  border-left-color: #b9c1cc;
+  opacity: 0.75;
+}
+.tva-meeting-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+}
+.tva-meeting h3 {
+  font-size: 21px;
+  line-height: 1.25;
+}
+.tva-status select {
+  min-height: 36px;
+  font-weight: 600;
+  border-radius: 18px;
+  padding: 0 12px;
+}
+.tva-status select.st-new {
+  background: #fbf3e4;
+  border-color: #e7cf9f;
+  color: #7a5a22;
+}
+.tva-status select.st-scheduled {
+  background: #e8f0fa;
+  border-color: #b9cde8;
+  color: #173b6c;
+}
+.tva-status select.st-done {
+  background: #e7f2ec;
+  border-color: #b8d9c6;
+  color: #1f6b46;
+}
+.tva-slot {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: #eef3f9;
+  font-size: 14.5px;
+}
+.tva-slot-none {
+  background: #f4f5f7;
+  color: #586477;
+}
+.tva-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  margin: 0;
+}
+.tva-facts dt {
+  font-size: 12px;
+  color: #586477;
+}
+.tva-facts dd {
+  margin: 0;
+}
+.tva-message {
+  margin: 0;
+  white-space: pre-wrap;
+  color: #2b3442;
+  background: #fafbfc;
+  border: 1px solid #eceff4;
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+.tva-note {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+.tva-note label {
+  flex: 1;
+}
+.tva-note label span {
+  font-size: 12px;
+  color: #586477;
+}
+
+/* Сул цаг */
+.tva-slots {
+  display: grid;
+  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+  padding-bottom: 64px;
+}
+.tva-addslots {
+  display: grid;
+  gap: 16px;
+  position: sticky;
+  top: 16px;
+}
+.tva-addslots h2,
+.tva-h2 {
+  font-size: 22px;
+}
+.tva-h2 {
+  margin-bottom: 14px !important;
+}
+.tva-addgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.tva fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+.tva legend {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  padding: 0;
+}
+.tva-custom {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+.tva-custom input {
+  min-height: 36px;
+  width: 120px;
+}
+.tva-day {
+  margin-bottom: 18px;
+}
+.tva-day h3 {
+  font-family: Onest, system-ui, sans-serif !important;
+  font-size: 14px;
+  font-weight: 700 !important;
+  color: #586477;
+  margin-bottom: 8px !important;
+}
+.tva-day ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.tva-day li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  background: #ffffff;
+  border: 1px solid #d6dce6;
+  border-radius: 8px;
+}
+.tva-day li.is-booked {
+  border-color: #b9cde8;
+  background: #f3f7fc;
+}
+.tva-day li.is-past {
+  opacity: 0.55;
+}
+.tva-time {
+  font-weight: 700;
+  min-width: 110px;
+}
+.tva-badge {
+  font-size: 13px;
+  padding: 2px 10px;
+  border-radius: 12px;
+  background: #f0f2f5;
+  color: #586477;
+}
+.tva-badge-free {
+  background: #e7f2ec;
+  color: #1f6b46;
+}
+.tva-badge-booked {
+  background: #e8f0fa;
+  color: #173b6c;
+  font-weight: 600;
+}
+.tva-x {
+  margin-left: auto;
+  border: 0;
+  background: none;
+  color: #a23b3b;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 860px) {
+  .tva-slots {
+    grid-template-columns: 1fr;
+  }
+  .tva-addslots {
+    position: static;
+  }
+  .tva-meeting-head {
+    flex-direction: column;
+  }
+  .tva-top-right .tva-muted {
+    display: none;
+  }
+  .tva-note {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

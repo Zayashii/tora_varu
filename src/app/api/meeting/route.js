@@ -1,10 +1,13 @@
 import { NextResponse } from 'next/server';
+import { ensureSchema, hasDb, localDate, localTime, sql } from '../../../lib/tv/db';
 
 // /contact хуудасны "Уулзалт товлох" маягтын хүсэлтийг хүлээн авна.
 //
 // 1) Имэйл: MEETING_EMAIL_TO жагсаалтын хаяг руу Resend (https://resend.com)
 //    үйлчилгээгээр илгээнэ. RESEND_API_KEY, MEETING_EMAIL_FROM шаардлагатай.
-// 2) Webhook (заавал биш): MEETING_WEBHOOK_URL тохируулсан бол JSON-оор давхар
+// 2) Өгөгдлийн сан: DATABASE_URL (Neon) тохируулсан бол хүсэлтийг хадгалж,
+//    сонгосон сул цагийг (slotId) захиална. Админ хэсэгт (/admin) харагдана.
+// 3) Webhook (заавал биш): MEETING_WEBHOOK_URL тохируулсан бол JSON-оор давхар
 //    дамжуулна (Make/Zapier, Google Sheets гэх мэт).
 //
 // Аль нь ч тохируулагдаагүй эсвэл бүгд амжилтгүй бол алдаа буцааж, маягт
@@ -37,6 +40,7 @@ function buildEmail(data) {
     ['Утас', data.phone],
     ['Имэйл', data.email],
     ['Сонирхож буй үйлчилгээ', data.service || '—'],
+    ['Сонгосон цаг', data.slotLabel || 'Сонгоогүй — холбогдож тохирно'],
     ['Асуудал, зорилго', data.message || '—'],
     ['Илгээсэн', new Date(data.submittedAt).toLocaleString('mn-MN', { timeZone: 'Asia/Ulaanbaatar' })],
   ];
@@ -54,7 +58,7 @@ function buildEmail(data) {
 </div>`;
 
   return {
-    subject: `Уулзалтын хүсэлт: ${data.name}${data.service ? ` · ${data.service}` : ''}`,
+    subject: `Уулзалтын хүсэлт: ${data.name}${data.slotLabel ? ` · ${data.slotLabel}` : ''}${data.service ? ` · ${data.service}` : ''}`,
     text,
     html,
   };
@@ -96,6 +100,37 @@ async function sendWebhook(data) {
   return 'sent';
 }
 
+const SlotTaken = new Error('slot_taken');
+
+// Хүсэлтийг хадгалж, цаг сонгосон бол тэр цагийг захиална.
+// Цаг аль хэдийн захиалагдсан бол хүсэлтийг буцаан устгаж SlotTaken шиднэ.
+async function saveToDb(data, slotId) {
+  if (!hasDb()) return 'skipped';
+  await ensureSchema();
+  const [row] = await sql(
+    `INSERT INTO tv_meetings (kind, name, regno, phone, email, service, message, lang)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING id`,
+    [data.kind, data.name, data.regno, data.phone, data.email, data.service, data.message, data.lang]
+  );
+  const meetingId = row.id;
+  if (slotId) {
+    const [slot] = await sql(
+      `UPDATE tv_slots SET meeting_id = $1
+        WHERE id = $2 AND meeting_id IS NULL AND starts_at > now()
+        RETURNING ${localDate('starts_at')} AS date, ${localTime('starts_at')} AS time, duration_min`,
+      [meetingId, slotId]
+    );
+    if (!slot) {
+      await sql('DELETE FROM tv_meetings WHERE id = $1', [meetingId]);
+      throw SlotTaken;
+    }
+    await sql(`UPDATE tv_meetings SET slot_id = $1, status = 'scheduled' WHERE id = $2`, [slotId, meetingId]);
+    data.slot = { date: slot.date, time: slot.time, duration: Number(slot.duration_min) };
+    data.slotLabel = `${slot.date} ${slot.time} (${slot.duration_min} мин)`;
+  }
+  return 'sent';
+}
+
 export async function POST(request) {
   let payload;
   try {
@@ -123,13 +158,23 @@ export async function POST(request) {
     return NextResponse.json({ ok: false, error: 'missing_fields' }, { status: 422 });
   }
 
-  const results = await Promise.allSettled([sendEmail(data), sendWebhook(data)]);
+  // Эхлээд сан руу хадгална (сонгосон цаг имэйлд орохын тулд)
+  const slotId = Number.parseInt(payload.slotId, 10) || null;
+  let saved;
+  try {
+    saved = { status: 'fulfilled', value: await saveToDb(data, slotId) };
+  } catch (e) {
+    if (e === SlotTaken) return NextResponse.json({ ok: false, error: 'slot_taken' }, { status: 409 });
+    saved = { status: 'rejected', reason: e };
+  }
+
+  const results = [saved, ...(await Promise.allSettled([sendEmail(data), sendWebhook(data)]))];
   results.forEach((r) => {
     if (r.status === 'rejected') console.error('[meeting] delivery failed:', r.reason);
   });
 
   const delivered = results.some((r) => r.status === 'fulfilled' && r.value === 'sent');
-  if (delivered) return NextResponse.json({ ok: true });
+  if (delivered) return NextResponse.json({ ok: true, slot: data.slot || null });
 
   const configured = results.some((r) => r.status === 'rejected' || r.value === 'sent');
   return configured

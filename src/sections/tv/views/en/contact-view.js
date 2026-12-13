@@ -2,6 +2,8 @@
 
 import { useState } from 'react';
 
+import SlotPicker, { slotText } from '../../slot-picker';
+
 const KINDS = [
   { id: 'org', label: 'Organisation' },
   { id: 'person', label: 'Individual' },
@@ -30,6 +32,9 @@ const inputStyle = { minHeight: '46px', padding: '0 12px', border: '1px solid #d
 export default function EnContactView() {
   const [kind, setKind] = useState('org');
   const [status, setStatus] = useState('idle'); // idle | sending | ok | invalid | error
+  const [slotId, setSlotId] = useState(null);
+  const [booked, setBooked] = useState(null);
+  const [slotsKey, setSlotsKey] = useState(0);
   const org = kind === 'org';
 
   const onSubmit = async (event) => {
@@ -54,14 +59,25 @@ export default function EnContactView() {
           service: fd.get('service'),
           message: fd.get('message'),
           lang: 'en',
+          slotId,
         }),
       });
       if (res.status === 422) {
         setStatus('invalid');
         return;
       }
+      if (res.status === 409) {
+        setSlotId(null);
+        setSlotsKey((k) => k + 1);
+        setStatus('taken');
+        return;
+      }
       if (!res.ok) throw new Error(String(res.status));
+      const out = await res.json().catch(() => ({}));
       form.reset();
+      setBooked(out.slot || null);
+      setSlotId(null);
+      setSlotsKey((k) => k + 1);
       setStatus('ok');
     } catch (e) {
       setStatus('error');
@@ -107,11 +123,15 @@ export default function EnContactView() {
       </select>
       </label>
       <label style={labelStyle}>Challenge or goal<textarea name="message" rows={5} style={{ padding: "12px", border: "1px solid #d6dce6", borderRadius: "6px", font: "inherit", fontWeight: "400", resize: "vertical" }} /></label>
+      <SlotPicker lang="en" value={slotId} onChange={setSlotId} reloadKey={slotsKey} />
       {status === 'ok' && (
-      <p role="status" style={{ margin: "0", padding: "12px 16px", borderRadius: "6px", background: "#e7f2ec", color: "#1f6b46", fontSize: "15px" }}>Thank you! We have received your request and will contact you within one business day.</p>
+      <p role="status" style={{ margin: "0", padding: "12px 16px", borderRadius: "6px", background: "#e7f2ec", color: "#1f6b46", fontSize: "15px" }}>Thank you! We have received your request and will contact you within one business day.{slotText('en', booked)}</p>
       )}
       {status === 'invalid' && (
       <p role="alert" style={{ margin: "0", padding: "12px 16px", borderRadius: "6px", background: "#f8e9e9", color: "#a23b3b", fontSize: "15px" }}>Please fill in your name, phone, email{org ? " and registration number" : ""} correctly.</p>
+      )}
+      {status === 'taken' && (
+      <p role="alert" style={{ margin: "0", padding: "12px 16px", borderRadius: "6px", background: "#fdf3e2", color: "#7a5a22", fontSize: "15px" }}>Someone has just booked the time you picked. Please choose another time and send again.</p>
       )}
       {status === 'error' && (
       <p role="alert" style={{ margin: "0", padding: "12px 16px", borderRadius: "6px", background: "#f8e9e9", color: "#a23b3b", fontSize: "15px" }}>Could not send. Please email <a href="mailto:munkhzaya@toravaru.mn">munkhzaya@toravaru.mn</a> or call +976 9995 4236.</p>

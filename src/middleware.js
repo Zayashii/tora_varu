@@ -25,6 +25,7 @@ export function middleware(request) {
 
   if (
     isPublic(path) ||
+    path === '/admin' ||
     pathname.startsWith('/_next') ||
     pathname.startsWith('/api') ||
     PUBLIC_FILE.test(pathname)

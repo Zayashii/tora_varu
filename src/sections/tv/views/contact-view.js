@@ -2,6 +2,8 @@
 
 import { useState } from 'react';
 
+import SlotPicker, { slotText } from '../slot-picker';
+
 const KINDS = [
   { id: 'org', label: 'Байгууллага' },
   { id: 'person', label: 'Хувь хүн' },
@@ -30,6 +32,9 @@ const inputStyle = { minHeight: '46px', padding: '0 12px', border: '1px solid #d
 export default function ContactView() {
   const [kind, setKind] = useState('org');
   const [status, setStatus] = useState('idle'); // idle | sending | ok | invalid | error
+  const [slotId, setSlotId] = useState(null);
+  const [booked, setBooked] = useState(null);
+  const [slotsKey, setSlotsKey] = useState(0);
   const org = kind === 'org';
 
   const onSubmit = async (event) => {
@@ -54,14 +59,25 @@ export default function ContactView() {
           service: fd.get('service'),
           message: fd.get('message'),
           lang: 'mn',
+          slotId,
         }),
       });
       if (res.status === 422) {
         setStatus('invalid');
         return;
       }
+      if (res.status === 409) {
+        setSlotId(null);
+        setSlotsKey((k) => k + 1);
+        setStatus('taken');
+        return;
+      }
       if (!res.ok) throw new Error(String(res.status));
+      const out = await res.json().catch(() => ({}));
       form.reset();
+      setBooked(out.slot || null);
+      setSlotId(null);
+      setSlotsKey((k) => k + 1);
       setStatus('ok');
     } catch (e) {
       setStatus('error');
@@ -107,11 +123,15 @@ export default function ContactView() {
       </select>
       </label>
       <label style={labelStyle}>Асуудал, зорилго<textarea name="message" rows={5} style={{ padding: "12px", border: "1px solid #d6dce6", borderRadius: "6px", font: "inherit", fontWeight: "400", resize: "vertical" }} /></label>
+      <SlotPicker lang="mn" value={slotId} onChange={setSlotId} reloadKey={slotsKey} />
       {status === 'ok' && (
-      <p role="status" style={{ margin: "0", padding: "12px 16px", borderRadius: "6px", background: "#e7f2ec", color: "#1f6b46", fontSize: "15px" }}>Баярлалаа! Хүсэлтийг хүлээн авлаа. Ажлын нэг өдөрт багтаан холбогдоно.</p>
+      <p role="status" style={{ margin: "0", padding: "12px 16px", borderRadius: "6px", background: "#e7f2ec", color: "#1f6b46", fontSize: "15px" }}>Баярлалаа! Хүсэлтийг хүлээн авлаа. Ажлын нэг өдөрт багтаан холбогдоно.{slotText('mn', booked)}</p>
       )}
       {status === 'invalid' && (
       <p role="alert" style={{ margin: "0", padding: "12px 16px", borderRadius: "6px", background: "#f8e9e9", color: "#a23b3b", fontSize: "15px" }}>Нэр, утас, имэйл{org ? ", регистрийн дугаар" : ""} талбаруудыг зөв бөглөнө үү.</p>
+      )}
+      {status === 'taken' && (
+      <p role="alert" style={{ margin: "0", padding: "12px 16px", borderRadius: "6px", background: "#fdf3e2", color: "#7a5a22", fontSize: "15px" }}>Таны сонгосон цагийг өөр хүн дөнгөж сая авчихлаа. Өөр цаг сонгоод дахин илгээнэ үү.</p>
       )}
       {status === 'error' && (
       <p role="alert" style={{ margin: "0", padding: "12px 16px", borderRadius: "6px", background: "#f8e9e9", color: "#a23b3b", fontSize: "15px" }}>Илгээж чадсангүй. <a href="mailto:munkhzaya@toravaru.mn">munkhzaya@toravaru.mn</a> хаягаар эсвэл 9995 4236 дугаараар холбогдоно уу.</p>
