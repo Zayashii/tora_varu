@@ -143,7 +143,15 @@
   .tv .svc,
   .tv .tl,
   .tv .f2 {
-    grid-template-columns: 1fr !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  /* Нэг баганад орсон торны агуулга дэлгэцээс өргөн болж хажуу тийш гүйлгэхгүй */
+  .tv .cols2 > *,
+  .tv .cols3 > *,
+  .tv .cols4 > *,
+  .tv .cols5 > *,
+  .tv .f2 > * {
+    min-width: 0;
   }
   .tv .stack-m {
     flex-direction: column !important;
@@ -1249,5 +1257,94 @@
   }
   .tv .tr-fmt dl > div {
     grid-template-columns: 84px minmax(0, 1fr) !important;
+  }
+}
+
+/* Жижиг дэлгэц: бүх хуудсыг дэлгэцэнд багтаана (2026-12-20) */
+.tv img,
+.tv video,
+.tv iframe {
+  max-width: 100%;
+}
+.tv input,
+.tv select,
+.tv textarea {
+  max-width: 100%;
+  min-width: 0;
+}
+.tv h1,
+.tv h2,
+.tv h3 {
+  overflow-wrap: break-word;
+}
+
+/* Намхан зөөврийн компьютерт багийн видео дэлгэцэнд бүтнээрээ багтана */
+@media (min-width: 901px) {
+  .tv .tvv-figure {
+    max-width: max(640px, calc((100vh - 260px) * 16 / 9));
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 600px) {
+  /* Видеоны гарчиг, тоглуулах товч давхцахгүй */
+  .tv .tvv-frame {
+    aspect-ratio: 4 / 3;
+  }
+  .tv .tvv-play {
+    top: 42%;
+    width: 56px;
+    height: 56px;
+  }
+  .tv .tvv-title {
+    font-size: 24px;
+  }
+  .tv .tvv-ticker-label {
+    font-size: 12px;
+  }
+  .tv .tvv-stat-value {
+    font-size: 22px;
+  }
+  /* Оношилгооны жишээ хүснэгт: «Чиглэл» баганыг нууж 3 баганад багтаана */
+  .tv .tbl th:nth-child(2),
+  .tv .tbl td:nth-child(2) {
+    display: none;
+  }
+  .tv .tbl th,
+  .tv .tbl td {
+    padding: 12px 10px;
+    font-size: 14px;
+  }
+  /* Үнийн тооцоолуур */
+  .tv .calc-row {
+    grid-template-columns: minmax(0, 1fr) 64px 104px;
+    gap: 10px;
+    font-size: 14px;
+  }
+  /* Маягт, картын дотор зай */
+  .tv form[style*='padding: 40px'],
+  .tv form[style*='padding:40px'] {
+    padding: 24px 18px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  /* Толгой: лого, хэл, цэс 320–360px-д багтана */
+  .tv header > div:first-child {
+    gap: 10px !important;
+    padding: 0 14px !important;
+  }
+  .tv header > div:first-child > a:first-child {
+    font-size: 18px !important;
+    gap: 8px !important;
+  }
+  .tv header [role='group'] a {
+    min-width: 32px !important;
+  }
+  .tv .hmenu {
+    padding: 0 10px !important;
+  }
+  .tv .wrap {
+    padding: 0 16px !important;
   }
 }
