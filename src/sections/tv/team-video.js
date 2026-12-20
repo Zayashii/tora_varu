@@ -45,14 +45,12 @@ const T = {
   },
 };
 
-export default function TeamVideo({ lang = 'mn' }) {
+export default function TeamVideo({ lang = 'mn', embedded = false }) {
   const t = T[lang] || T.mn;
   const [playing, setPlaying] = useState(false);
   const [poster, setPoster] = useState(`https://i.ytimg.com/vi/${VIDEO_ID}/maxresdefault.jpg`);
 
-  return (
-    <section className="tvv" aria-label={t.label}>
-      <div className="wrap">
+  const figure = (
         <figure className="tvv-figure">
           <div className="tvv-frame">
             {playing ? (
@@ -109,11 +107,25 @@ export default function TeamVideo({ lang = 'mn' }) {
             </a>
           </figcaption>
         </figure>
+  );
+
+  // embedded: Баг хуудасны дээд хэсгийн баруун баганад (гарчиг зүүн талд) байрлана.
+  if (embedded) {
+    return (
+      <div className="tvv-side" aria-label={t.label}>
+        {figure}
       </div>
+    );
+  }
+
+  return (
+    <section className="tvv" aria-label={t.label}>
+      <div className="wrap">{figure}</div>
     </section>
   );
 }
 
 TeamVideo.propTypes = {
   lang: PropTypes.oneOf(['mn', 'en']),
+  embedded: PropTypes.bool,
 };

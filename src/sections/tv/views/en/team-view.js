@@ -16,18 +16,17 @@ const areas = [
 export default function EnTeamView() {
   return (
     <>
-      <section className="sec" style={{ padding: "clamp(40px, 9vh, 96px) 0 clamp(32px, 5vh, 48px)" }}>
-      <div className="wrap cols2" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "56px", alignItems: "end" }}>
+      <section className="sec tm-hero" style={{ padding: "clamp(32px, 6vh, 64px) 0 clamp(48px, 8vh, 88px)", borderBottom: "1px solid #d6dce6" }}>
+      <div className="wrap cols2" style={{ display: "grid", gridTemplateColumns: "minmax(0, 0.85fr) minmax(0, 1.15fr)", gap: "48px", alignItems: "center" }}>
       <div>
       <p style={{ margin: "0 0 16px", fontSize: "15px", fontWeight: "600", color: "#8a6730" }}>Team</p>
-      <h1 className="h1" style={{ margin: "0", fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "clamp(36px, min(4.4vw, 8vh), 60px)", lineHeight: "1.05", letterSpacing: "-0.02em" }}>The right specialist for every job</h1>
+      <h1 className="h1" style={{ margin: "0", fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "clamp(34px, min(3.8vw, 7vh), 54px)", lineHeight: "1.05", letterSpacing: "-0.02em" }}>The right specialist for every job</h1>
+      <p style={{ margin: "20px 0 0", fontSize: "18px", color: "#586477", maxWidth: "50ch" }}>Two core members lead each project and build a team from eight consultants across six areas of expertise, matched to the work.</p>
       </div>
-      <p style={{ margin: "0", fontSize: "18px", color: "#586477", maxWidth: "50ch" }}>Two core members lead each project and build a team from eight consultants across six areas of expertise, matched to the work.</p>
+      {/* Видео: Bloomberg TV Mongolia */}
+      <TeamVideo lang="en" embedded />
       </div>
       </section>
-
-      {/* Видео: Bloomberg TV Mongolia */}
-      <TeamVideo lang="en" />
 
       <section className="sec" style={{ padding: "96px 0" }}>
       <div className="wrap">
