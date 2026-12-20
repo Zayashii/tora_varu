@@ -17,7 +17,7 @@ export default function EnHomeView() {
       <p style={{ margin: "24px 0 0", fontSize: "19px", color: "#586477", maxWidth: "50ch" }}>A consulting team for business strategy, management and digital transformation. We break strategy down into a business model and processes, then work with you all the way to digitalising and automating them.</p>
       <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", marginTop: "32px" }}>
       <Link href="/en/contact" style={{ display: "inline-flex", alignItems: "center", minHeight: "48px", padding: "0 24px", borderRadius: "6px", background: "#173b6c", color: "#ffffff", fontWeight: "600", fontSize: "15px", textDecoration: "none" }}>Book a meeting</Link>
-      <Link href="/en/diagnostic" style={{ display: "inline-flex", alignItems: "center", minHeight: "48px", padding: "0 24px", borderRadius: "6px", border: "1.5px solid #173b6c", color: "#173b6c", fontWeight: "600", fontSize: "15px", textDecoration: "none" }}>System diagnostic</Link>
+      <Link href="/en/services#diagnostic" style={{ display: "inline-flex", alignItems: "center", minHeight: "48px", padding: "0 24px", borderRadius: "6px", border: "1.5px solid #173b6c", color: "#173b6c", fontWeight: "600", fontSize: "15px", textDecoration: "none" }}>System diagnostic</Link>
       </div>
       <dl style={{ display: "flex", flexWrap: "wrap", gap: "16px 40px", margin: "44px 0 0", paddingTop: "24px", borderTop: "1px solid #d6dce6", maxWidth: "520px" }}>
       <div style={{ display: "flex", flexDirection: "column-reverse" }}><dt style={{ fontSize: "14px", color: "#586477" }}>specialists</dt><dd style={{ margin: "0", fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "34px", lineHeight: "1.1", color: "#173b6c" }}>10</dd></div>
@@ -45,7 +45,7 @@ export default function EnHomeView() {
       <li style={{ padding: "32px 28px 8px", borderLeft: "1px solid #d6dce6" }}><span style={{ display: "block", fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "44px", lineHeight: "1", color: "#a9803f" }}>3</span><h3 style={{ margin: "18px 0 10px", fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "22px" }}>Business processes</h3><p style={{ margin: "0", fontSize: "15.5px", color: "#586477" }}>We map processes, remove overlaps and gaps, and make responsibilities clear.</p></li>
       <li style={{ padding: "32px 0 8px 28px", borderLeft: "1px solid #d6dce6" }}><span style={{ display: "block", fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "44px", lineHeight: "1", color: "#a9803f" }}>4</span><h3 style={{ margin: "18px 0 10px", fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "22px" }}>Digitalisation</h3><p style={{ margin: "0", fontSize: "15.5px", color: "#586477" }}>We move processes into the right systems and automate them: requirements, selection, implementation.</p></li>
       </ol>
-      <Link href="/en/approach" style={{ display: "inline-block", marginTop: "36px", fontWeight: "600", fontSize: "15.5px", textUnderlineOffset: "5px" }}>Explore our approach</Link>
+      <Link href="/en/services" style={{ display: "inline-block", marginTop: "36px", fontWeight: "600", fontSize: "15.5px", textUnderlineOffset: "5px" }}>Explore our approach</Link>
       </div>
       </section>
 
@@ -56,7 +56,7 @@ export default function EnHomeView() {
       <p style={{ margin: "0 0 16px", fontSize: "15px", fontWeight: "600", color: "#d2ad6a" }}>System diagnostic</p>
       <h2 style={{ margin: "0", fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "44px", lineHeight: "1.12", color: "#ffffff", maxWidth: "18ch" }}>How well do your systems fit your business?</h2>
       <p style={{ margin: "24px 0 32px", fontSize: "17.5px", color: "rgba(233,237,243,0.74)", maxWidth: "50ch" }}>Most companies run many systems, yet few know clearly how well they fit the business, where they overlap and where gaps remain.</p>
-      <Link href="/en/diagnostic" style={{ display: "inline-flex", alignItems: "center", minHeight: "48px", padding: "0 24px", borderRadius: "6px", background: "#d2ad6a", color: "#0d1b2a", fontWeight: "600", fontSize: "15px", textDecoration: "none" }}>About the diagnostic</Link>
+      <Link href="/en/services#diagnostic" style={{ display: "inline-flex", alignItems: "center", minHeight: "48px", padding: "0 24px", borderRadius: "6px", background: "#d2ad6a", color: "#0d1b2a", fontWeight: "600", fontSize: "15px", textDecoration: "none" }}>About the diagnostic</Link>
       </div>
       <ul style={{ margin: "0", padding: "0", listStyle: "none", fontSize: "16px" }}>
       <li style={{ display: "flex", gap: "14px", padding: "16px 0", borderBottom: "1px solid rgba(255,255,255,0.12)" }}><span style={{ color: "#d2ad6a", fontWeight: "600" }}>01</span>Alignment with business processes</li>

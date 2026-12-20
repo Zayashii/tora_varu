@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import PricingTop from '../pricing-top';
 
 const fmt = (n) => `${n.toLocaleString('en-US')}₮`;
 
@@ -17,32 +18,9 @@ export default function PricingView() {
 
   return (
     <>
-      <section className="sec" style={{ padding: "clamp(40px, 9vh, 96px) 0 clamp(40px, 6vh, 64px)" }}>
-      <div className="wrap cols2" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "56px", alignItems: "end" }}>
-      <div>
-      <p style={{ margin: "0 0 16px", fontSize: "15px", fontWeight: "600", color: "#8a6730" }}>Үнэ</p>
-      <h1 className="h1" style={{ margin: "0", fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "clamp(36px, min(4.4vw, 8vh), 60px)", lineHeight: "1.05", letterSpacing: "-0.02em" }}>Хүн цагаар, хоёр түвшинтэй</h1>
-      </div>
-      <p style={{ margin: "0", fontSize: "18px", color: "#586477", maxWidth: "50ch" }}>Та зөвхөн зарцуулсан цагийнхаа төлбөрийг төлнө. Ажлын төрлөөс хамаарч хоёр түвшний үнэлгээ хэрэглэнэ.</p>
-      </div>
-      </section>
+      <PricingTop lang="mn" hR={hR} hD={hD} onPick={(r, d) => { setHR(r); setHD(d); }} />
 
-      <section className="sec" style={{ padding: "0 0 96px" }}>
-      <div className="wrap cols2" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "24px" }}>
-      <article style={{ background: "#ffffff", border: "1px solid #d6dce6", borderRadius: "6px", padding: "40px" }}>
-      <p style={{ margin: "0 0 8px", fontSize: "15px", fontWeight: "600", color: "#173b6c" }}>Судалгаа, гүйцэтгэлийн ажил</p>
-      <p style={{ margin: "0 0 24px" }}><span style={{ fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "56px", letterSpacing: "-0.02em" }}>80,000₮</span><span style={{ color: "#586477" }}> / хүн цаг</span></p>
-      <ul style={{ margin: "0", paddingLeft: "18px", color: "#3a4659" }}><li>Мэдээлэл цуглуулах, ярилцлага, ажиглалт</li><li>Процесс, системийн зураглал</li><li>Өгөгдлийн шинжилгээ, баримт бичиг</li><li>Тохиргоо, сургалт, нэвтрүүлэлтийн ажил</li></ul>
-      </article>
-      <article style={{ background: "#0d1b2a", color: "#e9edf3", borderRadius: "6px", padding: "40px" }}>
-      <p style={{ margin: "0 0 8px", fontSize: "15px", fontWeight: "600", color: "#d2ad6a" }}>Дүгнэлт, шийдвэр гаргалт</p>
-      <p style={{ margin: "0 0 24px" }}><span style={{ fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "56px", letterSpacing: "-0.02em", color: "#ffffff" }}>155,000₮</span><span style={{ color: "rgba(233,237,243,0.72)" }}> / хүн цаг</span></p>
-      <ul style={{ margin: "0", paddingLeft: "18px", color: "rgba(233,237,243,0.82)" }}><li>Стратеги, архитектурын шийдвэр</li><li>Үнэлгээний дүгнэлт, зөвлөмж</li><li>Удирдлагын уулзалт, танилцуулга</li><li>Ахлах зөвлөхийн хяналт, баталгаажуулалт</li></ul>
-      </article>
-      </div>
-      </section>
-
-      <section className="sec" style={{ padding: "96px 0", background: "#eceff4" }}>
+      <section id="calc" className="sec" style={{ padding: "96px 0", background: "#eceff4", scrollMarginTop: "80px" }}>
       <div className="wrap cols2" style={{ display: "grid", gridTemplateColumns: "minmax(0, 0.9fr) minmax(0, 1.4fr)", gap: "56px", alignItems: "start" }}>
       <div>
       <h2 style={{ margin: "0 0 12px", fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "38px" }}>Төсвөө урьдчилан тооцоолох</h2>

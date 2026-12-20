@@ -1,12 +1,10 @@
 // Сайтын үндсэн цэс ба хэлний туслах функцууд. Толгой, хөл хоёулаа ашиглана.
 
 const NAV_ITEMS = [
-  { path: '/approach', mn: 'Арга зүй', en: 'Approach' },
-  { path: '/diagnostic', mn: 'Системийн оношилгоо', en: 'System diagnostic' },
   { path: '/services', mn: 'Үйлчилгээ', en: 'Services' },
-  { path: '/team', mn: 'Баг', en: 'Team' },
-  { path: '/work', mn: 'Төслүүд', en: 'Projects' },
   { path: '/training', mn: 'Сургалт', en: 'Training' },
+  { path: '/work', mn: 'Төслүүд', en: 'Projects' },
+  { path: '/team', mn: 'Баг', en: 'Team' },
   { path: '/pricing', mn: 'Үнэ', en: 'Pricing' },
 ];
 

@@ -20,9 +20,23 @@ const isPublic = (path) =>
 
 const PUBLIC_FILE = /\.(.*)$/;
 
+// Арга зүй, Оношилгоо хуудсууд «Үйлчилгээ»-нд нэгдсэн (2026-12-20). Хуучин холбоосууд эвдрэхгүй.
+const MERGED = { '/approach': '/services', '/diagnostic': '/services#diagnostic' };
+
 export function middleware(request) {
   const { pathname } = request.nextUrl;
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+
+  const en = path.startsWith('/en/');
+  const merged = MERGED[en ? path.slice(3) : path];
+  if (merged) {
+    const [p, hash] = merged.split('#');
+    const url = request.nextUrl.clone();
+    url.pathname = en ? `/en${p}` : p;
+    url.search = '';
+    url.hash = hash ? `#${hash}` : '';
+    return NextResponse.redirect(url, 308);
+  }
 
   if (
     isPublic(path) ||

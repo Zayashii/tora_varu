@@ -1,12 +1,12 @@
 import SiteShell from 'src/sections/tv/site-shell';
-import EnServicesView from 'src/sections/tv/views/en/services-view';
+import ServicesPage from 'src/sections/tv/services-page';
 
 // ----------------------------------------------------------------------
 
 export const metadata = {
   title: 'Services — Tora Varu',
   description:
-    'Eight services in strategy and change, and systems and digitalisation.',
+    'Strategy, business process, systems: three stages, one team. Start with a system diagnostic.',
   alternates: {
     canonical: '/en/services',
     languages: { mn: '/services', en: '/en/services' },
@@ -16,7 +16,7 @@ export const metadata = {
 export default function ServicesEnPage() {
   return (
     <SiteShell lang="en">
-      <EnServicesView />
+      <ServicesPage lang="en" />
     </SiteShell>
   );
 }

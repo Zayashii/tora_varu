@@ -1,17 +1,33 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+import Scene from './scenes';
 
 // "Сургалт" хуудас (/training, /en/training): «Программаас өмнө бизнес процесс» үнэгүй
-// сургалтын танилцуулга ба бүртгэл. Сургалтын өдрүүдийг админ хэсгээс нэмнэ.
+// сургалтын танилцуулга ба бүртгэл. Сургалтыг байгууллага дээр очиж явуулна (2026-12-20):
+// хүсэлт ирэхэд өдрөө тохирно, бүртгэлүүд админы «Сургалт» табд орно.
 
 const T = {
   mn: {
     eyebrow: 'Үнэгүй сургалт',
     title: 'Программаас өмнө бизнес процесс',
-    lead: 'Эхлээд бизнес процессоо тодорхой болгоод, дараа нь программ сонгоно. Байгууллагын удирдлага болон дижитал шилжилтийн багт зориулсан үнэгүй сургалт. Оролцогчид өөрийн компанийн системийн оноо, гол 3 асуудал, хэрэгжүүлэх төлөвлөгөөтэй гарна.',
+    titleA: 'Программаас өмнө ',
+    titleB: 'бизнес процесс',
+    audience: 'Удирдлага, IT багт',
+    lead: 'Эхлээд бизнес процессоо тодорхой болгоод, дараа нь программ сонгоно. Дасгал бүрийг өөрийн компани дээрээ хийж, системийн оноо, гол 3 асуудал, төлөвлөгөөтэй гарна.',
     cta: 'Бүртгүүлэх',
-    ctaNote: 'Танай байранд эсвэл манай оффист',
+    program: 'Хөтөлбөр харах',
+    facts: [['Хугацаа', '4 эсвэл 8 цаг'], ['Хэдэн хүн', '8–24 хүн'], ['Хаана', 'Танай байгууллага дээр']],
+    onsite: 'Бид очиж явуулна',
+    onsiteNote: 'Танай байгууллага дээр · өдрөө тохирно',
+    onsiteTag: '4 эсвэл 8 цаг',
+    prepTitle: 'Ирэхдээ бэлдэх зүйл',
+    prep: ['Ашигладаг системүүдийн жагсаалт', 'Сарын IT, лицензийн зардал (ойролцоогоор)', 'Хамгийн их цаг авдаг 1–2 тайлан'],
+    prepNote: 'Дасгалыг эдгээр дээр хийнэ. Мэдээлэл танайх хэвээр үлдэнэ.',
+    choose: 'Сургалтын хувилбар',
+    undecided: 'Аль нь тохирохыг хамтдаа шийдье',
+    undecidedNote: 'Богино ярилцлагаар оролцогчид, өдрөө тохирно',
+    onsiteShort: 'Танай байгууллага дээр',
     formatsTitle: 'Хоёр хувилбар',
     formats: [
       {
@@ -55,7 +71,7 @@ const T = {
       ['90 хоногийн төлөвлөгөө', '8 цагийн хувилбарт: 30 хоногт юуг зогсоох, 60 хоногт юуг засах, 90 хоногт юуг хэмжих.'],
     ],
     regTitle: 'Бүртгүүлэх',
-    regLead: 'Удахгүй болох сургалтаас сонгох эсвэл танай байгууллагад тусад нь зохион байгуулах хүсэлт илгээнэ үү. Бид ажлын нэг өдөрт багтаан холбогдож баталгаажуулна.',
+    regLead: 'Хувилбараа сонгоод хүсэлт илгээнэ үү. Бид ажлын нэг өдөрт багтаан холбогдож, танай байгууллага дээр очих өдрөө тохирно.',
     sessions: 'Удахгүй болох сургалтууд',
     noSessions: 'Одоогоор нээлттэй сургалт алга. Доорх маягтаар хүсэлт илгээвэл танай байгууллагад тохирох өдрийг хамтдаа сонгоно.',
     custom: 'Манай байгууллагад тусад нь / өөр өдөр',
@@ -78,7 +94,7 @@ const T = {
     faqTitle: 'Түгээмэл асуулт',
     faq: [
       ['Үнэхээр үнэгүй юу?', 'Тийм. Сургалт, ажлын хуудасны хавтас, сургалтын дараах 30 минутын системийн үнэлгээ бүгд үнэгүй.'],
-      ['Хаана болох вэ?', 'Танай байгууллагын байранд эсвэл Тора Варугийн оффист (Гаруда бизнес төв, 5 давхар). Танай байранд бол проектор, самбар, багийн ширээ хэрэгтэй.'],
+      ['Хаана болох вэ?', 'Бид танай байгууллага дээр очиж явуулна. Проектор, самбар, багийн ширээ бэлдэхэд хангалттай.'],
       ['Хэн оролцох нь зөв бэ?', '4 цагийн хувилбарт удирдлагын баг, 8 цагийн хувилбарт удирдлага болон IT, дижитал шилжилтийн баг хамтдаа. Хүний нөөцийн захирлаар дамжуулан бүртгүүлэх нь түгээмэл.'],
       ['Сургалтын дараа юу болох вэ?', 'Дараагийн өдөр слайдын PDF илгээнэ. 1–2 долоо хоногт үнэгүй системийн үнэлгээ хийж, 1–2 нүүртэй дүгнэлт өгнө.'],
     ],
@@ -86,9 +102,23 @@ const T = {
   en: {
     eyebrow: 'Free training',
     title: 'Business process before software',
-    lead: 'Get your business processes clear first, then choose the software. A free training for leadership and digital transformation teams. Participants leave with their own company’s system score, its top 3 problems and a plan to act on them.',
+    titleA: 'Business process ',
+    titleB: 'before software',
+    audience: 'For leadership and IT teams',
+    lead: 'Get your business processes clear first, then choose the software. Every exercise is done on your own company, and you leave with a system score, your top 3 problems and a plan.',
     cta: 'Register',
-    ctaNote: 'At your office or ours',
+    program: 'See the programme',
+    facts: [['Length', '4 or 8 hours'], ['Group', '8–24 people'], ['Where', 'At your organisation']],
+    onsite: 'We come to you',
+    onsiteNote: 'At your organisation · date agreed together',
+    onsiteTag: '4 or 8 hours',
+    prepTitle: 'What to prepare',
+    prep: ['A list of the systems you use', 'Monthly IT and licence costs (roughly)', 'The 1–2 reports that take the most time'],
+    prepNote: 'The exercises use these. Your information stays with you.',
+    choose: 'Training format',
+    undecided: 'Let’s decide together',
+    undecidedNote: 'A short call to agree participants and date',
+    onsiteShort: 'At your organisation',
     formatsTitle: 'Two formats',
     formats: [
       {
@@ -132,7 +162,7 @@ const T = {
       ['90-day plan', 'In the 8-hour format: what to stop in 30 days, fix in 60 and measure in 90.'],
     ],
     regTitle: 'Register',
-    regLead: 'Choose an upcoming session or ask us to run one just for your organisation. We will contact you within one business day to confirm.',
+    regLead: 'Choose a format and send a request. We will contact you within one business day to agree a date to come to your organisation.',
     sessions: 'Upcoming sessions',
     noSessions: 'There are no open sessions right now. Send a request below and we will pick a date that suits your organisation.',
     custom: 'Just for our organisation / another date',
@@ -155,7 +185,7 @@ const T = {
     faqTitle: 'Common questions',
     faq: [
       ['Is it really free?', 'Yes. The training, the workbook and the 30-minute system assessment afterwards are all free.'],
-      ['Where does it take place?', 'At your organisation or at the Tora Varu office (Garuda Business Center, 5th floor). At your office we need a projector, a whiteboard and team tables.'],
+      ['Where does it take place?', 'We come to your organisation. A projector, a whiteboard and team tables are all we need.'],
       ['Who should attend?', 'The leadership team for the 4-hour format; leadership with the IT and digital transformation team for the 8-hour format. Registration usually goes through the HR director.'],
       ['What happens afterwards?', 'The next day we send the slides as a PDF. Within 1–2 weeks we run a free system assessment and give you a 1–2 page summary.'],
     ],
@@ -169,36 +199,8 @@ const note = (bg, color) => ({ margin: '0', padding: '12px 16px', borderRadius: 
 
 export default function TrainingPage({ lang = 'mn' }) {
   const t = T[lang] || T.mn;
-  const [sessions, setSessions] = useState(null);
-  const [choice, setChoice] = useState('custom'); // training id эсвэл 'custom'
+  const [fmt, setFmt] = useState(''); // '4h' | '8h' | '' (хамтдаа шийдье)
   const [status, setStatus] = useState({ type: 'idle' });
-  const [reload, setReload] = useState(0);
-
-  useEffect(() => {
-    let alive = true;
-    fetch('/api/trainings', { cache: 'no-store' })
-      .then((r) => r.json())
-      .then((d) => alive && setSessions((d && d.trainings) || []))
-      .catch(() => alive && setSessions([]));
-    return () => {
-      alive = false;
-    };
-  }, [reload]);
-
-  useEffect(() => {
-    if (sessions && sessions.length && choice === 'custom' && status.type === 'idle') {
-      const firstOpen = sessions.find((s) => s.seatsLeft > 0);
-      if (firstOpen) setChoice(firstOpen.id);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sessions]);
-
-  const selected = sessions && choice !== 'custom' ? sessions.find((s) => s.id === choice) : null;
-
-  const dayLabel = (s) => {
-    const [, m, d] = s.date.split('-').map(Number);
-    return lang === 'en' ? `${t.dow[s.dow]}, ${t.month(m)} ${d}` : `${t.month(m)}ын ${d}, ${t.dow[s.dow]}`;
-  };
 
   const onSubmit = async (event) => {
     event.preventDefault();
@@ -220,30 +222,25 @@ export default function TrainingPage({ lang = 'mn' }) {
           phone: fd.get('phone'),
           email: fd.get('email'),
           participants: fd.get('participants'),
-          format: selected ? selected.format : fd.get('format'),
+          format: fmt,
           preferred: fd.get('preferred') || '',
           message: fd.get('message'),
           website: fd.get('website'),
-          trainingId: selected ? selected.id : null,
+          trainingId: null,
           lang,
         }),
       });
       const out = await res.json().catch(() => ({}));
-      if (res.status === 409) {
-        setReload((k) => k + 1);
-        setStatus({ type: 'warn', text: out.error === 'not_enough_seats' ? t.f.seats(out.seatsLeft) : t.f.closed });
-        return;
-      }
       if (!res.ok || !out.ok) throw new Error(String(res.status));
       form.reset();
-      setReload((k) => k + 1);
-      setStatus({ type: 'ok', text: t.f.ok + (out.session ? t.f.okSession(out.session) : '') });
+      setFmt('');
+      setStatus({ type: 'ok', text: t.f.ok });
     } catch {
       setStatus({ type: 'err', text: t.f.err });
     }
   };
 
-  const optStyle = (on, disabled) => ({
+  const optStyle = (on) => ({
     display: 'grid',
     gap: '4px',
     textAlign: 'left',
@@ -253,25 +250,57 @@ export default function TrainingPage({ lang = 'mn' }) {
     background: on ? '#f3f7fc' : '#ffffff',
     font: 'inherit',
     color: '#0d1b2a',
-    cursor: disabled ? 'default' : 'pointer',
-    opacity: disabled ? 0.55 : 1,
+    cursor: 'pointer',
   });
+
+  const choices = [
+    ...t.formats.map((f) => ({ id: f.id, title: `${f.name} · ${f.tag}`, note: `${t.onsiteShort} · ${f.rows[2][1]}` })),
+    { id: '', title: t.undecided, note: t.undecidedNote },
+  ];
 
   return (
     <>
       {/* ---- Hero ---- */}
-      <section className="sec" style={{ padding: 'clamp(40px, 9vh, 96px) 0 clamp(40px, 6vh, 64px)' }}>
-        <div className="wrap cols2" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '56px', alignItems: 'end' }}>
+      <section className="sec tr-hero">
+        <div className="wrap cols2 tr-hero-grid">
           <div>
-            <p style={{ margin: '0 0 16px', fontSize: '15px', fontWeight: '600', color: '#8a6730' }}>{t.eyebrow}</p>
-            <h1 className="h1" style={{ margin: '0', fontFamily: serif, fontWeight: '600', fontSize: 'clamp(36px, min(4.4vw, 8vh), 60px)', lineHeight: '1.05', letterSpacing: '-0.02em' }}>«{t.title}»</h1>
-          </div>
-          <div>
-            <p style={{ margin: '0 0 24px', fontSize: '18px', color: '#586477', maxWidth: '52ch' }}>{t.lead}</p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '16px' }}>
-              <a href="#register" style={{ display: 'inline-flex', alignItems: 'center', minHeight: '48px', padding: '0 28px', borderRadius: '6px', background: '#173b6c', color: '#ffffff', fontWeight: '600', fontSize: '15px', textDecoration: 'none' }}>{t.cta}</a>
-              <span style={{ fontSize: '14px', color: '#586477' }}>{t.ctaNote}</span>
+            <p className="tr-eyebrow">
+              <span>{t.eyebrow}</span>
+              {t.audience}
+            </p>
+            <h1 className="h1 tr-h1">
+              {t.titleA}
+              <span className="sv-gold">{t.titleB}</span>
+            </h1>
+            <p className="tr-lead">{t.lead}</p>
+            <dl className="tr-facts">
+              {t.facts.map(([k, v]) => (
+                <div key={k}>
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="sv-btns">
+              <a className="sv-btn sv-btn-primary" href="#register">
+                {t.cta}
+              </a>
+              <a className="sv-btn sv-btn-ghost" href="#modules">
+                {t.program}
+              </a>
             </div>
+          </div>
+          <div className="tr-hero-side">
+            <div className="tr-hero-art">
+              <Scene name="s4" lang={lang} />
+            </div>
+            <a className="tr-onsite" href="#register">
+              <span>
+                <span className="tr-onsite-k">{t.onsite}</span>
+                <span className="tr-onsite-v">{t.onsiteNote}</span>
+              </span>
+              <span className="tr-onsite-tag">{t.onsiteTag}</span>
+            </a>
           </div>
         </div>
       </section>
@@ -300,7 +329,7 @@ export default function TrainingPage({ lang = 'mn' }) {
       </section>
 
       {/* ---- Модулиуд ---- */}
-      <section className="sec" style={{ padding: '0 0 96px' }}>
+      <section id="modules" className="sec" style={{ padding: '0 0 96px', scrollMarginTop: '80px' }}>
         <div className="wrap cols2" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 0.8fr) minmax(0, 2fr)', gap: '48px' }}>
           <div>
             <h2 style={{ margin: '0 0 12px', fontFamily: serif, fontWeight: '600', fontSize: '34px' }}>{t.modulesTitle}</h2>
@@ -308,13 +337,13 @@ export default function TrainingPage({ lang = 'mn' }) {
           </div>
           <ol style={{ margin: '0', padding: '0', listStyle: 'none', borderTop: '1px solid #0d1b2a' }}>
             {t.modules.map(([code, name, desc, both]) => (
-              <li key={code} className="tr-mod" style={{ display: 'grid', gridTemplateColumns: '56px minmax(0, 1fr) auto', gap: '16px', alignItems: 'baseline', padding: '20px 0', borderBottom: '1px solid #d6dce6' }}>
-                <span style={{ fontWeight: '700', color: '#8a6730' }}>{code}</span>
+              <li key={code} className="tr-mod" style={{ display: 'grid', gridTemplateColumns: '56px minmax(0, 1fr) auto', gap: '16px', alignItems: 'center', padding: '18px 0', borderBottom: '1px solid #d6dce6' }}>
+                <span className="tr-mnum">{code}</span>
                 <span>
                   <strong style={{ display: 'block', fontSize: '17px', marginBottom: '4px' }}>{name}</strong>
                   <span style={{ color: '#586477' }}>{desc}</span>
                 </span>
-                <span style={{ fontSize: '13px', fontWeight: '600', whiteSpace: 'nowrap', color: both ? '#173b6c' : '#8a6730' }}>{both ? t.both : t.only8}</span>
+                <span className={both ? 'tr-pill' : 'tr-pill p8'}>{both ? t.both : t.only8}</span>
               </li>
             ))}
           </ol>
@@ -343,32 +372,29 @@ export default function TrainingPage({ lang = 'mn' }) {
           <div>
             <h2 style={{ margin: '0 0 12px', fontFamily: serif, fontWeight: '600', fontSize: '38px' }}>{t.regTitle}</h2>
             <p style={{ margin: '0', color: '#586477' }}>{t.regLead}</p>
+            <div className="tr-prep">
+              <p className="tr-prep-t">{t.prepTitle}</p>
+              <ol>
+                {t.prep.map((x) => (
+                  <li key={x}>{x}</li>
+                ))}
+              </ol>
+              <p className="tr-prep-n">{t.prepNote}</p>
+            </div>
           </div>
 
           <form onSubmit={onSubmit} noValidate style={{ background: '#ffffff', border: '1px solid #d6dce6', borderRadius: '6px', padding: '40px', display: 'grid', gap: '20px' }}>
             <fieldset style={{ margin: '0', padding: '0', border: '0', display: 'grid', gap: '10px' }}>
-              <legend style={{ fontSize: '14px', fontWeight: '600', marginBottom: '10px' }}>{t.sessions}</legend>
-              {sessions && !sessions.length && <p style={{ margin: '0 0 4px', fontSize: '14px', color: '#586477' }}>{t.noSessions}</p>}
-              {(sessions || []).map((s) => {
-                const full = s.seatsLeft <= 0;
-                const on = choice === s.id;
+              <legend style={{ fontSize: '14px', fontWeight: '600', marginBottom: '10px' }}>{t.choose}</legend>
+              {choices.map((c) => {
+                const on = fmt === c.id;
                 return (
-                  <button key={s.id} type="button" aria-pressed={on} disabled={full} onClick={() => setChoice(s.id)} style={optStyle(on, full)}>
-                    <span style={{ display: 'flex', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap' }}>
-                      <strong>{dayLabel(s)} · {s.time}–{s.endTime}</strong>
-                      <span style={{ fontSize: '13px', fontWeight: '600', color: full ? '#a23b3b' : '#1f6b46' }}>{full ? t.full : t.seatsLeft(s.seatsLeft)}</span>
-                    </span>
-                    <span style={{ fontSize: '14px', color: '#586477' }}>
-                      {t.formats.find((f) => f.id === s.format)?.name} · {t.formats.find((f) => f.id === s.format)?.tag}{s.location ? ` · ${s.location}` : ''}
-                    </span>
-                    {s.note && <span style={{ fontSize: '13px', color: '#586477' }}>{s.note}</span>}
+                  <button key={c.id || 'any'} type="button" aria-pressed={on} onClick={() => setFmt(c.id)} style={optStyle(on)}>
+                    <strong>{c.title}</strong>
+                    <span style={{ fontSize: '14px', color: '#586477' }}>{c.note}</span>
                   </button>
                 );
               })}
-              <button type="button" aria-pressed={choice === 'custom'} onClick={() => setChoice('custom')} style={optStyle(choice === 'custom', false)}>
-                <strong>{t.custom}</strong>
-                <span style={{ fontSize: '14px', color: '#586477' }}>{t.customNote}</span>
-              </button>
             </fieldset>
 
             <div className="cols2" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '16px' }}>
@@ -380,24 +406,12 @@ export default function TrainingPage({ lang = 'mn' }) {
               <label style={labelStyle}>{t.f.email}<input name="email" type="email" required autoComplete="email" style={inputStyle} /></label>
             </div>
 
-            {choice === 'custom' && (
-              <div className="cols2" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '16px' }}>
-                <label style={labelStyle}>{t.f.format}
-                  <select name="format" defaultValue="" style={inputStyle}>
-                    <option value="">{t.f.formatAny}</option>
-                    <option value="4h">{t.formats[0].name} · {t.formats[0].tag}</option>
-                    <option value="8h">{t.formats[1].name} · {t.formats[1].tag}</option>
-                  </select>
-                </label>
-                <label style={labelStyle}>{t.f.preferred}<input name="preferred" type="text" placeholder={t.f.preferredPh} style={inputStyle} /></label>
-              </div>
-            )}
+            <label style={labelStyle}>{t.f.preferred}<input name="preferred" type="text" placeholder={t.f.preferredPh} style={inputStyle} /></label>
 
             <label style={labelStyle}>{t.f.message}<textarea name="message" rows={3} style={{ padding: '12px', border: '1px solid #d6dce6', borderRadius: '6px', font: 'inherit', fontWeight: '400', resize: 'vertical' }} /></label>
             <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px' }} />
 
             {status.type === 'ok' && <p role="status" style={note('#e7f2ec', '#1f6b46')}>{status.text}</p>}
-            {status.type === 'warn' && <p role="alert" style={note('#fdf3e2', '#7a5a22')}>{status.text}</p>}
             {status.type === 'err' && <p role="alert" style={note('#f8e9e9', '#a23b3b')}>{status.text}</p>}
 
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
