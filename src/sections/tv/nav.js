@@ -6,6 +6,7 @@ const NAV_ITEMS = [
   { path: '/services', mn: 'Үйлчилгээ', en: 'Services' },
   { path: '/team', mn: 'Баг', en: 'Team' },
   { path: '/work', mn: 'Төслүүд', en: 'Projects' },
+  { path: '/training', mn: 'Сургалт', en: 'Training' },
   { path: '/pricing', mn: 'Үнэ', en: 'Pricing' },
 ];
 

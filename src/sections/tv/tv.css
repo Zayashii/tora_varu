@@ -115,7 +115,8 @@
   list-style: revert;
 }
 
-@media (max-width: 1100px) {
+/* "Сургалт" цэс нэмэгдсэн тул толгойн цэсийг 1240px-ээс доош гар утасны цэс болгоно */
+@media (max-width: 1240px) {
   .tv .hnav {
     display: none !important;
   }
@@ -124,7 +125,7 @@
   }
 }
 
-@media (min-width: 1101px) {
+@media (min-width: 1241px) {
   .tv .hmobile {
     display: none;
   }
@@ -1232,5 +1233,21 @@
   }
   .tv .tv-slot-date {
     margin: 0;
+  }
+}
+
+/* Сургалтын хуудас: модулийн мөр гар утсанд */
+@media (max-width: 600px) {
+  .tv .tr-mod {
+    grid-template-columns: 44px minmax(0, 1fr) !important;
+  }
+  .tv .tr-mod > span:last-child {
+    grid-column: 2;
+  }
+  .tv .tr-fmt {
+    padding: 28px 22px !important;
+  }
+  .tv .tr-fmt dl > div {
+    grid-template-columns: 84px minmax(0, 1fr) !important;
   }
 }

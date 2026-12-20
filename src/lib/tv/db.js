@@ -86,6 +86,35 @@ const SCHEMA = [
   // Нэг цагт хоёр идэвхтэй уулзалт товлогдохоос хамгаална
   `CREATE UNIQUE INDEX IF NOT EXISTS tv_meetings_slot_start_active
      ON tv_meetings (slot_start) WHERE slot_start IS NOT NULL AND status <> 'cancelled'`,
+  // Үнэгүй сургалт: админы нэмсэн сургалтын өдрүүд ба бүртгэлүүд
+  `CREATE TABLE IF NOT EXISTS tv_trainings (
+    id serial PRIMARY KEY,
+    starts_at timestamptz NOT NULL,
+    format text NOT NULL DEFAULT '4h',
+    location text NOT NULL DEFAULT '',
+    seats int NOT NULL DEFAULT 20,
+    note text NOT NULL DEFAULT '',
+    status text NOT NULL DEFAULT 'open',
+    gcal_events text NOT NULL DEFAULT '',
+    created_at timestamptz NOT NULL DEFAULT now()
+  )`,
+  `CREATE TABLE IF NOT EXISTS tv_training_regs (
+    id serial PRIMARY KEY,
+    training_id int,
+    created_at timestamptz NOT NULL DEFAULT now(),
+    org text NOT NULL DEFAULT '',
+    contact text NOT NULL DEFAULT '',
+    position text NOT NULL DEFAULT '',
+    phone text NOT NULL DEFAULT '',
+    email text NOT NULL DEFAULT '',
+    participants int NOT NULL DEFAULT 1,
+    format text NOT NULL DEFAULT '',
+    preferred text NOT NULL DEFAULT '',
+    message text NOT NULL DEFAULT '',
+    lang text NOT NULL DEFAULT 'mn',
+    status text NOT NULL DEFAULT 'new',
+    note text NOT NULL DEFAULT ''
+  )`,
 ];
 
 let ready = null;

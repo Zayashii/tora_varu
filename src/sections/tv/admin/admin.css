@@ -550,3 +550,85 @@
 .tva-cal {
   margin-left: 10px;
 }
+
+/* Сургалт */
+.tva-tr-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.tva-tr-head .tva-h2 {
+  margin-bottom: 0 !important;
+}
+.tva-tr {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 16px;
+  padding: 20px 22px;
+}
+.tva-tr.is-dim {
+  opacity: 0.6;
+}
+.tva-tr h3 {
+  font-size: 19px;
+}
+.tva-tr-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.tva-tr-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.tva-tr-meta select,
+.tva-reg-actions select,
+.tva-reg-actions input {
+  min-height: 36px;
+  font-size: 14px;
+}
+.tva-regs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.tva-regs li {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid #e4e8ee;
+  border-radius: 8px;
+  background: #fafbfc;
+}
+.tva-regs li.is-dim {
+  opacity: 0.55;
+}
+.tva-reg-msg {
+  margin: 6px 0 0;
+  white-space: pre-wrap;
+  color: #2b3442;
+  font-size: 14px;
+}
+.tva-reg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.tva-reg-actions input {
+  flex: 1;
+  min-width: 160px;
+}
+.tva-addslots input,
+.tva-addslots select {
+  width: 100%;
+  min-width: 0;
+}

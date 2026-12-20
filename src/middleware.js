@@ -10,6 +10,7 @@ const PUBLIC_ROUTES = new Set([
   '/team',
   '/work',
   '/pricing',
+  '/training',
   '/contact',
 ]);
 

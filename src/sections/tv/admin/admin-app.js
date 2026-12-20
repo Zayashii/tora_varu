@@ -28,6 +28,8 @@ const ERRORS = {
   booked_or_missing: 'Энэ цаг захиалагдсан тул устгах боломжгүй.',
   forbidden: 'Хүсэлт зөвшөөрөгдсөнгүй.',
   slot_conflict: 'Тэр цагт өөр уулзалт товлогдсон тул сэргээх боломжгүй.',
+  has_registrations: 'Бүртгэлтэй сургалтыг устгах боломжгүй. Оронд нь "Цуцалсан" болгоно уу.',
+  past_date: 'Өнгөрсөн өдөр сонгосон байна.',
 };
 const errText = (code) => ERRORS[code] || 'Алдаа гарлаа. Дахин оролдоно уу.';
 
@@ -225,13 +227,16 @@ function Dashboard({ admin, gcal, onLogout, onExpired }) {
           <button type="button" aria-pressed={tab === 'slots'} onClick={() => setTab('slots')}>
             Сул цаг{slots && <span className="tva-count tva-count-soft">{freeCount}</span>}
           </button>
+          <button type="button" aria-pressed={tab === 'training'} onClick={() => setTab('training')}>
+            Сургалт
+          </button>
         </nav>
         {error && <p className="tva-err" role="alert">{error}</p>}
-        {tab === 'meetings' ? (
+        {tab === 'meetings' && (
           <Meetings meetings={meetings} call={call} reload={() => { loadMeetings(); loadSlots(); }} setMeetings={setMeetings} />
-        ) : (
-          <Slots slots={slots} call={call} reload={loadSlots} gcal={gcal} />
         )}
+        {tab === 'slots' && <Slots slots={slots} call={call} reload={loadSlots} gcal={gcal} />}
+        {tab === 'training' && <TrainingAdmin call={call} gcal={gcal} />}
       </main>
     </>
   );
@@ -516,5 +521,203 @@ function CalendarStatus({ gcal }) {
         Захиалсан уулзалт календарт автоматаар нэмэгдэнэ.
       </p>
     </div>
+  );
+}
+
+// ----------------------------------------------------------------------
+// Үнэгүй сургалт: сургалтын өдрүүд ба бүртгэлүүд
+
+const TR_FORMAT = { '4h': '4 цаг · удирдлага', '8h': '8 цаг · удирдлага + IT' };
+const TR_STATUS = { open: 'Бүртгэл нээлттэй', closed: 'Бүртгэл хаасан', cancelled: 'Цуцалсан' };
+const REG_STATUS = { new: 'Шинэ', confirmed: 'Баталгаажсан', attended: 'Оролцсон', cancelled: 'Цуцалсан' };
+const DEFAULT_LOCATION = 'Тора Вару оффис, Гаруда бизнес төв, 5 давхар';
+
+function csvCell(v) {
+  const s = String(v ?? '');
+  return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+}
+
+function TrainingAdmin({ call, gcal }) {
+  const [data, setData] = useState(null);
+  const [error, setError] = useState(null);
+  const [form, setForm] = useState({ date: '', time: '09:00', format: '4h', location: DEFAULT_LOCATION, seats: 20, note: '' });
+  const [msg, setMsg] = useState(null);
+  const [busy, setBusy] = useState(false);
+
+  const load = useCallback(async () => {
+    const { ok, data: d } = await call('/api/admin/trainings');
+    if (ok) setData(d);
+    else setError(errText(d.error));
+  }, [call]);
+
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
+
+  const create = async (event) => {
+    event.preventDefault();
+    setBusy(true);
+    setMsg(null);
+    const { ok, data: d } = await call('/api/admin/trainings', { method: 'POST', body: form });
+    setBusy(false);
+    if (ok) {
+      setMsg({ type: 'ok', text: `Сургалт нэмэгдлээ.${gcal && gcal.ok ? ' Хоёулангийн календарт нэмэгдэж, уулзалтын сул цагаас хасагдана.' : ''}` });
+      setForm((f) => ({ ...f, date: '', note: '' }));
+      load();
+    } else setMsg({ type: 'err', text: errText(d.error) });
+  };
+
+  const patchTraining = async (id, body) => {
+    if (body.status === 'cancelled' && !window.confirm('Сургалтыг цуцлах уу? Календараас устгагдаж, сайтад харагдахаа болино. Бүртгүүлсэн байгууллагуудад та өөрөө мэдэгдэнэ үү.')) return;
+    const { ok, data: d } = await call(`/api/admin/trainings/${id}`, { method: 'PATCH', body });
+    if (ok) load();
+    else window.alert(errText(d.error));
+  };
+
+  const removeTraining = async (id) => {
+    if (!window.confirm('Энэ сургалтыг устгах уу?')) return;
+    const { ok, data: d } = await call(`/api/admin/trainings/${id}`, { method: 'DELETE' });
+    if (ok) load();
+    else window.alert(errText(d.error));
+  };
+
+  const patchReg = async (id, body) => {
+    const { ok, data: d } = await call(`/api/admin/training-regs/${id}`, { method: 'PATCH', body });
+    if (ok) load();
+    else window.alert(errText(d.error));
+    return ok;
+  };
+
+  const exportCsv = () => {
+    const byId = new Map((data.trainings || []).map((t) => [t.id, t]));
+    const head = ['Бүртгүүлсэн', 'Сургалтын өдөр', 'Хувилбар', 'Байгууллага', 'Холбогдох хүн', 'Албан тушаал', 'Утас', 'Имэйл', 'Хүний тоо', 'Хүссэн өдөр', 'Хүлээлт', 'Төлөв', 'Тэмдэглэл'];
+    const rows = data.regs.map((r) => {
+      const t = byId.get(r.training_id);
+      return [r.created, t ? `${t.date} ${t.time}` : 'Тохиролцоно', TR_FORMAT[r.format] || '', r.org, r.contact, r.position, r.phone, r.email, r.participants, r.preferred, r.message, REG_STATUS[r.status] || r.status, r.note];
+    });
+    const csv = '\uFEFF' + [head, ...rows].map((row) => row.map(csvCell).join(',')).join('\n');
+    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `toravaru-surgalt-${todayUB()}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  if (error) return <p className="tva-err">{error}</p>;
+  if (!data) return <p className="tva-muted">Ачааллаж байна…</p>;
+
+  const open = data.trainings.filter((t) => t.status !== 'cancelled' && !t.past);
+  const unassigned = data.regs.filter((r) => !r.training_id);
+
+  return (
+    <section className="tva-slots">
+      <form className="tva-card tva-addslots" onSubmit={create}>
+        <h2>Сургалтын өдөр нэмэх</h2>
+        <p className="tva-muted">Нэмсэн сургалт toravaru.mn/training хуудсанд харагдаж, байгууллагууд шууд бүртгүүлнэ. Үлдсэн суудлыг автоматаар тооцно.</p>
+        <div className="tva-addgrid">
+          <label>Өдөр<input type="date" value={form.date} min={todayUB()} onChange={set('date')} required /></label>
+          <label>Эхлэх цаг<input type="time" value={form.time} onChange={set('time')} required /></label>
+        </div>
+        <label>Хувилбар
+          <select value={form.format} onChange={(e) => setForm((f) => ({ ...f, format: e.target.value, seats: e.target.value === '8h' ? 24 : 20 }))}>
+            <option value="4h">4 цаг · удирдлагын баг (8–20 хүн)</option>
+            <option value="8h">8 цаг · удирдлага + IT баг (10–24 хүн, үдийн цайтай)</option>
+          </select>
+        </label>
+        <label>Байршил<input type="text" value={form.location} onChange={set('location')} /></label>
+        <div className="tva-addgrid">
+          <label>Суудлын тоо<input type="number" min="1" max="200" value={form.seats} onChange={set('seats')} /></label>
+          <label>Тэмдэглэл (сайтад харагдана)<input type="text" value={form.note} onChange={set('note')} placeholder="Заавал биш" /></label>
+        </div>
+        {msg && <p className={msg.type === 'ok' ? 'tva-ok' : 'tva-err'}>{msg.text}</p>}
+        <button type="submit" className="tva-btn" disabled={busy || !form.date}>{busy ? 'Нэмж байна…' : 'Сургалт нэмэх'}</button>
+      </form>
+
+      <div>
+        <div className="tva-tr-head">
+          <h2 className="tva-h2">Сургалтууд ба бүртгэл</h2>
+          {data.regs.length > 0 && <button type="button" className="tva-btn-ghost" onClick={exportCsv}>Excel (CSV) татах</button>}
+        </div>
+
+        {unassigned.length > 0 && (
+          <div className="tva-card tva-tr">
+            <div className="tva-tr-top">
+              <div>
+                <h3>Өдөр тохиролцох хүсэлтүүд</h3>
+                <p className="tva-muted">Танай байгууллагад тусад нь эсвэл өөр өдөр хүссэн. Сургалтын өдөр нэмээд энд оноож болно.</p>
+              </div>
+            </div>
+            <RegList regs={unassigned} sessions={open} onPatch={patchReg} showPreferred />
+          </div>
+        )}
+
+        {!data.trainings.length && !unassigned.length && <p className="tva-empty">Сургалт алга. Зүүн талын маягтаар эхний сургалтаа нэмнэ үү.</p>}
+
+        {data.trainings.map((t) => {
+          const regs = data.regs.filter((r) => r.training_id === t.id);
+          return (
+            <div key={t.id} className={`tva-card tva-tr${t.status === 'cancelled' || t.past ? ' is-dim' : ''}`}>
+              <div className="tva-tr-top">
+                <div>
+                  <h3>{t.date} ({DOW[t.dow]}) · {t.time}–{t.endTime}</h3>
+                  <p className="tva-muted">{TR_FORMAT[t.format]} · {t.location || 'Байршил тодорхойгүй'}{t.inCalendar ? ' · Календарт нэмэгдсэн' : ''}{t.past ? ' · Өнгөрсөн' : ''}</p>
+                </div>
+                <div className="tva-tr-meta">
+                  <span className={`tva-badge ${t.seatsLeft > 0 ? 'tva-badge-free' : ''}`}>{t.taken}/{t.seats} суудал</span>
+                  <select value={t.status} onChange={(e) => patchTraining(t.id, { status: e.target.value })} aria-label="Сургалтын төлөв">
+                    {Object.entries(TR_STATUS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+                  </select>
+                  {t.regs === 0 && <button type="button" className="tva-x" onClick={() => removeTraining(t.id)}>Устгах</button>}
+                </div>
+              </div>
+              {regs.length ? <RegList regs={regs} sessions={open} onPatch={patchReg} /> : <p className="tva-muted">Бүртгэл алга.</p>}
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+function RegList({ regs, sessions, onPatch, showPreferred }) {
+  return (
+    <ul className="tva-regs">
+      {regs.map((r) => (
+        <RegRow key={r.id} r={r} sessions={sessions} onPatch={onPatch} showPreferred={showPreferred} />
+      ))}
+    </ul>
+  );
+}
+
+function RegRow({ r, sessions, onPatch, showPreferred }) {
+  const [note, setNote] = useState(r.note || '');
+  const dirty = note !== (r.note || '');
+  return (
+    <li className={r.status === 'cancelled' ? 'is-dim' : ''}>
+      <div className="tva-reg-main">
+        <strong>{r.org}</strong> · {r.participants} хүн
+        <span className="tva-muted"> · {r.contact}{r.position ? `, ${r.position}` : ''} · <a href={`tel:${r.phone}`}>{r.phone}</a> · <a href={`mailto:${r.email}`}>{r.email}</a> · {r.created}</span>
+        {showPreferred && (
+          <span className="tva-muted"> · {TR_FORMAT[r.format] || 'Хувилбар сонгоогүй'}{r.preferred ? ` · Хүссэн: ${r.preferred}` : ''}</span>
+        )}
+        {r.message && <p className="tva-reg-msg">{r.message}</p>}
+      </div>
+      <div className="tva-reg-actions">
+        <select value={r.status} onChange={(e) => onPatch(r.id, { status: e.target.value })} aria-label="Бүртгэлийн төлөв">
+          {Object.entries(REG_STATUS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+        </select>
+        {showPreferred && sessions.length > 0 && (
+          <select value="" onChange={(e) => e.target.value && onPatch(r.id, { trainingId: e.target.value, status: 'confirmed' })} aria-label="Сургалтад оноох">
+            <option value="">Сургалтад оноох…</option>
+            {sessions.map((s) => <option key={s.id} value={s.id}>{s.date} {s.time} · {s.format === '8h' ? '8ц' : '4ц'} · {s.seatsLeft} сул</option>)}
+          </select>
+        )}
+        <input type="text" value={note} onChange={(e) => setNote(e.target.value)} placeholder="Тэмдэглэл" aria-label="Тэмдэглэл" />
+        {dirty && <button type="button" className="tva-btn tva-btn-sm" onClick={() => onPatch(r.id, { note })}>Хадгалах</button>}
+      </div>
+    </li>
   );
 }
