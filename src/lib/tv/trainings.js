@@ -59,7 +59,7 @@ export async function addTrainingToCalendar(id, startMs, format, location) {
     start: startMs,
     end: endOf(startMs, format),
     summary: `Сургалт: Программаас өмнө бизнес процесс (${format === '8h' ? '8' : '4'} цаг)`,
-    description: `Үнэгүй сургалт. Байршил: ${location || '—'}\nБүртгэл: https://www.toravaru.mn/admin`,
+    description: `Сургалт (шинэ харилцагчид 80% хямдралтай). Байршил: ${location || '—'}\nБүртгэл: https://www.toravaru.mn/admin`,
   });
   if (Object.keys(events).length) {
     await sql('UPDATE tv_trainings SET gcal_events = $1 WHERE id = $2', [JSON.stringify(events), id]);

@@ -36,7 +36,8 @@ const FEATURED = {
 
 const PROJECTS = [
   {
-    kind: 'own',
+    kind: 'client',
+    partner: true,
     media: 'shot',
     img: 'masu',
     title: 'MASU',
@@ -167,7 +168,7 @@ const PROJECTS = [
     },
   },
   {
-    kind: 'client',
+    kind: 'own',
     media: 'shot',
     img: 'vivid-mongolia',
     title: 'VIVID MONGOLIA',
@@ -256,6 +257,7 @@ const T = {
     all: 'Бүгд',
     own: 'Өөрсдийн бүтээгдэхүүн',
     client: 'Харилцагчийн төсөл',
+    partner: 'Түнш төсөл',
     featured: 'Онцлох төсөл',
     problem: 'Асуудал',
     solution: 'Шийдэл',
@@ -280,6 +282,7 @@ const T = {
     all: 'All',
     own: 'Own products',
     client: 'Client projects',
+    partner: 'Partner project',
     featured: 'Featured',
     problem: 'Challenge',
     solution: 'Solution',
@@ -342,7 +345,7 @@ function Card({ p, lang }) {
             <span className="wk-sector">
               {c.sector} · {p.year}
             </span>
-            <span className={`wk-badge wk-badge-${p.kind}`}>{p.kind === 'own' ? t.own : t.client}</span>
+            <span className={`wk-badge wk-badge-${p.kind}`}>{p.kind === 'own' ? t.own : p.partner ? t.partner : t.client}</span>
           </span>
           <span className="wk-name">{title}</span>
           <span className="wk-client">{c.client}</span>

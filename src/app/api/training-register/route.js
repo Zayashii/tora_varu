@@ -61,7 +61,7 @@ export async function POST(request) {
     try {
       await sendTeamEmail({
         subject: `Сургалтын бүртгэл: ${data.org} · ${data.participants} хүн${session ? ` · ${session.date}` : ''}`,
-        title: 'Үнэгүй сургалтын шинэ бүртгэл',
+        title: 'Сургалтын шинэ бүртгэл',
         rows: [
           ['Байгууллага', data.org],
           ['Холбогдох хүн', `${data.contact}${data.position ? `, ${data.position}` : ''}`],

@@ -4,9 +4,9 @@ import TrainingPage from 'src/sections/tv/training-page';
 // ----------------------------------------------------------------------
 
 export const metadata = {
-  title: 'Free training “Business process before software” — Tora Varu',
+  title: 'Training “Business process before software” — 80% off for new clients — Tora Varu',
   description:
-    'A free 4- or 8-hour training for leadership and digital transformation teams. Participants leave with their company’s system score, top 3 problems and a plan.',
+    'A 4- or 8-hour training (80% off for new clients) for leadership and digital transformation teams. Participants leave with their company’s system score, top 3 problems and a plan.',
   alternates: {
     canonical: '/en/training',
     languages: { mn: '/training', en: '/en/training' },

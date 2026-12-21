@@ -14,6 +14,13 @@ const T = {
   en: { brand: 'Tora Varu', cta: 'Book a meeting', contact: 'Contact', nav: 'Main menu', mobileNav: 'Mobile menu', langGroup: 'Choose language', open: 'Open menu', close: 'Close menu', menu: 'Menu', hide: 'Close' },
 };
 
+// Цэсний нэрийн хажуудах жижиг тэмдэглэгээ (жишээ нь «Хямдрал»)
+const Badge = ({ text }) => (
+  <span className="hbadge" style={{ display: 'inline-block', marginLeft: '6px', padding: '2px 7px', borderRadius: '999px', background: '#d2ad6a', color: '#0d1b2a', font: '700 11px/1.4 var(--tv-sans)', letterSpacing: '0.02em', verticalAlign: '2px' }}>
+    {text}
+  </span>
+);
+
 const langBtn = (active) => ({
   display: 'inline-flex',
   alignItems: 'center',
@@ -64,6 +71,7 @@ export default function Header() {
                 }}
               >
                 {item.label}
+                {item.badge && <Badge text={item.badge} />}
               </Link>
             );
           })}
@@ -106,6 +114,7 @@ export default function Header() {
                   style={{ display: 'block', padding: '14px 0', borderBottom: '1px solid #eceff4', color: pathname === item.href ? '#173b6c' : '#0d1b2a', fontWeight: pathname === item.href ? 600 : 500, textDecoration: 'none', fontSize: '16px' }}
                 >
                   {item.label}
+                  {item.badge && <Badge text={item.badge} />}
                 </Link>
               </li>
             ))}

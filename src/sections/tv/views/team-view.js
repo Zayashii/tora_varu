@@ -1,5 +1,5 @@
-import { Fragment } from 'react';
 import Link from 'next/link';
+import TeamAreas from '../team-areas';
 import TeamVideo from '../team-video';
 
 const areas = [
@@ -44,23 +44,7 @@ export default function TeamView() {
       </div>
       </section>
 
-      <section className="sec" style={{ padding: "96px 0", background: "#0d1b2a", color: "#e9edf3" }}>
-      <div className="wrap">
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "end", gap: "24px", flexWrap: "wrap", marginBottom: "40px" }}>
-      <h2 style={{ margin: "0", fontFamily: "'Source Serif 4', Georgia, serif", fontWeight: "600", fontSize: "40px", color: "#ffffff" }}>Зөвлөхүүдийн зургаан чиглэл</h2>
-      <p style={{ margin: "0", color: "rgba(233,237,243,0.72)" }}>8 зөвлөх · хүн цагаар ажилладаг</p>
-      </div>
-      <div className="cols3" style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "1px", background: "rgba(233,237,243,0.16)", border: "1px solid rgba(233,237,243,0.16)", borderRadius: "6px", overflow: "hidden" }}>
-      {areas.map((a, i) => (<Fragment key={i}>
-      <div style={{ background: "#0d1b2a", padding: "28px" }}>
-      <span style={{ fontFamily: "'Source Serif 4', Georgia, serif", fontSize: "22px", color: "#d2ad6a" }}>{a.n}</span>
-      <h3 style={{ margin: "10px 0 8px", fontSize: "19px", color: "#ffffff" }}>{a.name}</h3>
-      <p style={{ margin: "0", fontSize: "15px", color: "rgba(233,237,243,0.72)" }}>{a.desc}</p>
-      </div>
-      </Fragment>))}
-      </div>
-      </div>
-      </section>
+      <TeamAreas lang="mn" areas={areas} />
 
       <section className="sec" style={{ padding: "96px 0" }}>
       <div className="wrap cols2" style={{ display: "grid", gridTemplateColumns: "minmax(0, 0.8fr) minmax(0, 2fr)", gap: "48px" }}>

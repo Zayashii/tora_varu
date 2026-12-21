@@ -2,7 +2,7 @@
 
 const NAV_ITEMS = [
   { path: '/services', mn: 'Үйлчилгээ', en: 'Services' },
-  { path: '/training', mn: 'Сургалт', en: 'Training' },
+  { path: '/training', mn: 'Сургалт', en: 'Training', badge: { mn: 'Хямдрал', en: 'Offer' } },
   { path: '/work', mn: 'Төслүүд', en: 'Projects' },
   { path: '/team', mn: 'Баг', en: 'Team' },
   { path: '/pricing', mn: 'Үнэ', en: 'Pricing' },
@@ -26,5 +26,5 @@ export function langOf(pathname) {
 }
 
 export function navItems(lang) {
-  return NAV_ITEMS.map((item) => ({ href: href(lang, item.path), label: item[lang] }));
+  return NAV_ITEMS.map((item) => ({ href: href(lang, item.path), label: item[lang], badge: item.badge ? item.badge[lang] : null }));
 }

@@ -1522,3 +1522,7 @@
   .tv .tvv-side .tvv-stat:nth-child(2) { border-left: 0; }
   .tv .tvv-side .tvv-play { left: 50%; }
 }
+
+/* Багийн хуудас: зөвлөхүүдийн чиглэлийн карт */
+.tv .tm-dir{transition:border-color .2s,background .2s}
+.tv .tm-dir:hover{border-color:rgba(210,173,106,.6) !important;background:rgba(255,255,255,.07) !important}

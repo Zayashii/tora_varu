@@ -9,7 +9,7 @@ import Scene from './scenes';
 
 const T = {
   mn: {
-    eyebrow: 'Үнэгүй сургалт',
+    eyebrow: 'ШИНЭ ХАРИЛЦАГЧ СУРГАЛТ 80% хямдралтай',
     title: 'Программаас өмнө бизнес процесс',
     titleA: 'Программаас өмнө ',
     titleB: 'бизнес процесс',
@@ -29,9 +29,13 @@ const T = {
     undecidedNote: 'Богино ярилцлагаар оролцогчид, өдрөө тохирно',
     onsiteShort: 'Танай байгууллага дээр',
     formatsTitle: 'Хоёр хувилбар',
+    perHour: '1 цаг:',
+    hourWas: '250,000₮',
+    hourNow: '50,000₮',
     formats: [
       {
         id: '4h', name: '4 цаг', tag: 'Удирдлагын баг', dark: false,
+        price: { was: '1,000,000₮', now: '200,000₮', save: '800,000₮ хэмнэнэ' },
         rows: [
           ['Хэнд', 'Гүйцэтгэх захирал, санхүү, үйл ажиллагаа, хүний нөөцийн захирал'],
           ['Зорилго', 'Шийдвэр гаргахад хэрэгтэй ойлголт, өөрийн компанийн байдлыг таних'],
@@ -42,6 +46,7 @@ const T = {
       },
       {
         id: '8h', name: '8 цаг', tag: 'Удирдлага ба IT баг хамтдаа', dark: true,
+        price: { was: '2,000,000₮', now: '400,000₮', save: '1,600,000₮ хэмнэнэ' },
         rows: [
           ['Хэнд', 'Удирдлага болон IT, дижитал шилжилтийн төслийн баг'],
           ['Зорилго', 'Ойлголтоос гадна өөрийн компанийн төлөвлөгөө, хэрэгслийг гаргаж авах'],
@@ -93,14 +98,14 @@ const T = {
     },
     faqTitle: 'Түгээмэл асуулт',
     faq: [
-      ['Үнэхээр үнэгүй юу?', 'Тийм. Сургалт, ажлын хуудасны хавтас, сургалтын дараах 30 минутын системийн үнэлгээ бүгд үнэгүй.'],
+      ['Үнэ хэд вэ?', 'Шинэ харилцагчид 80% хямдралтай: 1 цаг 250,000₮-ийн оронд 50,000₮. 4 цагийн сургалт 200,000₮, 8 цагийнх 400,000₮. Ажлын хуудасны хавтас болон сургалтын дараах 30 минутын системийн үнэлгээ үнэд багтсан.'],
       ['Хаана болох вэ?', 'Бид танай байгууллага дээр очиж явуулна. Проектор, самбар, багийн ширээ бэлдэхэд хангалттай.'],
       ['Хэн оролцох нь зөв бэ?', '4 цагийн хувилбарт удирдлагын баг, 8 цагийн хувилбарт удирдлага болон IT, дижитал шилжилтийн баг хамтдаа. Хүний нөөцийн захирлаар дамжуулан бүртгүүлэх нь түгээмэл.'],
       ['Сургалтын дараа юу болох вэ?', 'Дараагийн өдөр слайдын PDF илгээнэ. 1–2 долоо хоногт үнэгүй системийн үнэлгээ хийж, 1–2 нүүртэй дүгнэлт өгнө.'],
     ],
   },
   en: {
-    eyebrow: 'Free training',
+    eyebrow: 'NEW CLIENTS: TRAINING 80% OFF',
     title: 'Business process before software',
     titleA: 'Business process ',
     titleB: 'before software',
@@ -112,6 +117,9 @@ const T = {
     onsite: 'We come to you',
     onsiteNote: 'At your organisation · date agreed together',
     onsiteTag: '4 or 8 hours',
+    perHour: '1 hour:',
+    hourWas: 'MNT 250,000',
+    hourNow: 'MNT 50,000',
     prepTitle: 'What to prepare',
     prep: ['A list of the systems you use', 'Monthly IT and licence costs (roughly)', 'The 1–2 reports that take the most time'],
     prepNote: 'The exercises use these. Your information stays with you.',
@@ -123,6 +131,7 @@ const T = {
     formats: [
       {
         id: '4h', name: '4 hours', tag: 'Leadership team', dark: false,
+        price: { was: 'MNT 1,000,000', now: 'MNT 200,000', save: 'You save MNT 800,000' },
         rows: [
           ['For', 'CEO, finance, operations and HR directors'],
           ['Goal', 'The understanding needed to decide, and a clear view of where your company stands'],
@@ -133,6 +142,7 @@ const T = {
       },
       {
         id: '8h', name: '8 hours', tag: 'Leadership and IT together', dark: true,
+        price: { was: 'MNT 2,000,000', now: 'MNT 400,000', save: 'You save MNT 1,600,000' },
         rows: [
           ['For', 'Leadership together with the IT and digital transformation team'],
           ['Goal', 'Beyond understanding: your own company plan and tools'],
@@ -184,7 +194,7 @@ const T = {
     },
     faqTitle: 'Common questions',
     faq: [
-      ['Is it really free?', 'Yes. The training, the workbook and the 30-minute system assessment afterwards are all free.'],
+      ['How much does it cost?', 'New clients get 80% off: MNT 50,000 per hour instead of MNT 250,000. The 4-hour training is MNT 200,000 and the 8-hour one MNT 400,000. The workbook and the 30-minute system assessment afterwards are included.'],
       ['Where does it take place?', 'We come to your organisation. A projector, a whiteboard and team tables are all we need.'],
       ['Who should attend?', 'The leadership team for the 4-hour format; leadership with the IT and digital transformation team for the 8-hour format. Registration usually goes through the HR director.'],
       ['What happens afterwards?', 'The next day we send the slides as a PDF. Within 1–2 weeks we run a free system assessment and give you a 1–2 page summary.'],
@@ -313,7 +323,22 @@ export default function TrainingPage({ lang = 'mn' }) {
             {t.formats.map((f) => (
               <article key={f.id} className="tr-fmt" style={{ background: f.dark ? '#0d1b2a' : '#ffffff', color: f.dark ? '#e9edf3' : '#0d1b2a', border: f.dark ? '0' : '1px solid #d6dce6', borderRadius: '6px', padding: '40px' }}>
                 <p style={{ margin: '0 0 6px', fontSize: '15px', fontWeight: '600', color: f.dark ? '#d2ad6a' : '#173b6c' }}>{f.tag}</p>
-                <p style={{ margin: '0 0 24px', fontFamily: serif, fontWeight: '600', fontSize: '48px', letterSpacing: '-0.02em', color: f.dark ? '#ffffff' : '#0d1b2a' }}>{f.name}</p>
+                <div className="tr-price-row" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '12px 20px', margin: '0 0 24px' }}>
+                  <div>
+                    <p style={{ margin: '0', fontFamily: serif, fontWeight: '600', fontSize: '48px', lineHeight: '1.1', letterSpacing: '-0.02em', color: f.dark ? '#ffffff' : '#0d1b2a' }}>{f.name}</p>
+                    <p style={{ margin: '6px 0 0', fontSize: '14px', color: f.dark ? 'rgba(233,237,243,0.7)' : '#586477' }}>
+                      {t.perHour} <s>{t.hourWas}</s> → <strong style={{ color: f.dark ? '#f0a39b' : '#c62828' }}>{t.hourNow}</strong>
+                    </p>
+                  </div>
+                  <div className="tr-price" style={{ textAlign: 'right' }}>
+                    <p style={{ margin: '0', fontSize: '20px', fontWeight: '600', color: f.dark ? 'rgba(233,237,243,0.7)' : '#586477' }}>
+                      <s>{f.price.was}</s>
+                      <span style={{ display: 'inline-block', marginLeft: '8px', padding: '2px 8px', borderRadius: '999px', background: '#c62828', color: '#ffffff', fontSize: '11.5px', fontWeight: '700', verticalAlign: '1px' }}>−80%</span>
+                    </p>
+                    <p style={{ margin: '2px 0 0', fontFamily: serif, fontSize: '34px', fontWeight: '600', lineHeight: '1.1', color: f.dark ? '#d2ad6a' : '#173b6c' }}>{f.price.now}</p>
+                    <p style={{ margin: '2px 0 0', fontSize: '13px', fontWeight: '700', color: f.dark ? '#f0a39b' : '#c62828' }}>{f.price.save}</p>
+                  </div>
+                </div>
                 <dl style={{ margin: '0', display: 'grid', gap: '14px' }}>
                   {f.rows.map(([k, v]) => (
                     <div key={k} style={{ display: 'grid', gridTemplateColumns: '110px minmax(0, 1fr)', gap: '12px', paddingTop: '14px', borderTop: `1px solid ${f.dark ? 'rgba(233,237,243,0.16)' : '#e4e8ee'}` }}>
